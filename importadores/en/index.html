@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!--bel-legal-head--><script>
+/* LGPD: Google Consent Mode v2. Tudo começa negado; só muda se a pessoa aceitar no aviso. */
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});
+</script><!--/bel-legal-head-->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brazil Entry Lab · Importers</title>
@@ -345,6 +351,28 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 }
 </style>
 <style>body{margin:0}</style>
+<!--bel-legal-css--><style>
+#bel .bel-consent { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 1000; max-width: 480px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-lg);
+  box-shadow: 0 12px 40px rgba(18, 35, 59, .22); padding: 20px 20px 18px; font-family: var(--font-body); }
+#bel .bel-consent[hidden] { display: none; }
+@media (min-width: 720px) { #bel .bel-consent { left: 24px; right: auto; bottom: 24px; } }
+#bel .bel-consent strong { display: block; font-family: var(--font-display); font-weight: 500; font-size: 18px; letter-spacing: -.01em; margin-bottom: 6px; }
+#bel .bel-consent p { font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
+#bel .bel-consent p a { color: var(--blue); }
+#bel .bel-consent .bel-c-row { display: flex; gap: 10px; margin-top: 16px; }
+#bel .bel-consent button { flex: 1; font: 500 15px/1 var(--font-body); padding: 13px 16px; border-radius: var(--r-md);
+  border: 1px solid var(--blue); cursor: pointer; }
+#bel .bel-consent .bel-c-no { background: transparent; color: var(--blue); }
+#bel .bel-consent .bel-c-no:hover { background: var(--blue-tint); }
+#bel .bel-consent .bel-c-yes { background: var(--blue); color: var(--on-blue); }
+#bel .bel-consent .bel-c-yes:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+#bel footer .bel-legal { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); justify-content: flex-start;
+  gap: 8px 22px; font-size: 13px; color: var(--ink-faint); }
+#bel footer .bel-legal a, #bel footer .bel-legal button { color: var(--ink-soft); text-decoration: none; background: none;
+  border: 0; padding: 0; font: inherit; cursor: pointer; }
+#bel footer .bel-legal a:hover, #bel footer .bel-legal button:hover { color: var(--blue); text-decoration: underline; }
+</style><!--/bel-legal-css-->
 </head>
 <body>
 <div id="bel" lang="en" style="--step-word: 'Step'">
@@ -631,7 +659,21 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
       <button type="button" data-t="dark" aria-pressed="false">Dark</button>
     </div>
   </div>
+    <!--bel-legal-row--><div class="wrap bel-legal">
+    <span>© 2026 Brazil Entry Lab</span>
+    <a href="https://brazilentrylab.com/privacy/">Privacy Policy</a>
+    <a href="https://brazilentrylab.com/terms/">Terms of Use</a>
+    <button type="button" data-bel-cookies>Cookie preferences</button>
+  </div><!--/bel-legal-row-->
 </footer>
+<!--bel-legal-banner--><div class="bel-consent" id="bel-consent" role="dialog" aria-live="polite" aria-labelledby="bel-c-t" hidden>
+  <strong id="bel-c-t">Privacy and cookies</strong>
+  <p>We use essential cookies to make this site work. With your permission, we also use Google measurement and advertising cookies to understand visits and improve our ads. <a href="https://brazilentrylab.com/privacy/">Privacy Policy</a>.</p>
+  <div class="bel-c-row">
+    <button type="button" class="bel-c-no" data-c="denied">Decline</button>
+    <button type="button" class="bel-c-yes" data-c="granted">Accept</button>
+  </div>
+</div><!--/bel-legal-banner-->
 </div>
 
 <script>
@@ -681,5 +723,30 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   });
 })();
 </script>
+<!--bel-legal-js--><script>
+(function () {
+  var box = document.getElementById('bel-consent');
+  if (!box) return;
+  function read() { var m = document.cookie.match(/(?:^|; )bel_consent=(granted|denied)/); return m ? m[1] : null; }
+  function save(v) {
+    var dom = /(^|\.)brazilentrylab\.com$/.test(location.hostname) ? '; domain=.brazilentrylab.com' : '';
+    document.cookie = 'bel_consent=' + v + '; max-age=15552000; path=/; SameSite=Lax' + dom + (location.protocol === 'https:' ? '; Secure' : '');
+  }
+  function apply(v) {
+    var g = v === 'granted' ? 'granted' : 'denied';
+    gtag('consent', 'update', {ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g});
+    window.belConsent = v;
+    try { document.dispatchEvent(new CustomEvent('bel:consent', {detail: v})); } catch (e) {}
+  }
+  var c = read();
+  if (c) apply(c); else box.hidden = false;
+  box.querySelectorAll('[data-c]').forEach(function (b) {
+    b.addEventListener('click', function () { var v = b.getAttribute('data-c'); save(v); apply(v); box.hidden = true; });
+  });
+  document.querySelectorAll('[data-bel-cookies]').forEach(function (b) {
+    b.addEventListener('click', function () { box.hidden = false; box.querySelector('.bel-c-yes').focus(); });
+  });
+})();
+</script><!--/bel-legal-js-->
 </body>
 </html>
