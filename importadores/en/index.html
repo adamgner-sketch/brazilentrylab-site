@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brazil Entry Lab · Importers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;500&family=IBM+Plex+Mono:wght@500&family=Public+Sans:wght@400;500&display=swap">
+<style>
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Todo o CSS fica dentro de #bel (CSS aninhado) para o tema do WordPress não interferir. */
+#bel {
+  --surface: #ffffff; --bg: #f9f8f6; --surface-2: #efece6;
+  --line: #e1ddd5; --line-soft: #ece9e3;
+  --ink: #1c1e21; --ink-soft: #575d63; --ink-faint: #867f74;
+  --blue: #1f4b73; --blue-deep: #12233b; --blue-tint: #e0e6ed;
+  --warm: #c1712f; --warm-tint: #f3dcc3;
+  --on-blue: #faf9f5; --focus: #2c6f9e;
+  --glow: rgba(31, 75, 115, .16);
+  --solid-glow: rgba(250, 249, 245, .10);
+  --nav-shadow: 0 1px 2px rgba(28, 30, 33, .06);
+  --poster-rule: rgba(250, 249, 245, .08);
+  --font-display: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r-md: 6px; --r-lg: 8px;
+  --section: 96px;
+
+  display: block; box-sizing: border-box; width: 100%;
+  background: var(--surface); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.72; text-align: left;
+  -webkit-font-smoothing: antialiased;
+
+  @media (prefers-color-scheme: dark) {
+    &:not([data-theme="light"]) {
+      --surface: #21201d; --bg: #1a1917; --surface-2: #292724;
+      --line: #37342f; --line-soft: #2c2a26;
+      --ink: #e4e1d9; --ink-soft: #a29c91; --ink-faint: #7c766c;
+      --blue: #8cb4d4; --blue-deep: #aecbe3; --blue-tint: #23303c;
+      --warm: #e0a06d; --warm-tint: #3a2a1c;
+      --on-blue: #171614; --focus: #8cb4d4;
+      --glow: rgba(140, 180, 212, .14);
+      --solid-glow: rgba(23, 22, 20, .12);
+      --nav-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+      --poster-rule: rgba(23, 22, 20, .1);
+      color-scheme: dark;
+    }
+  }
+  &[data-theme="dark"] {
+    --surface: #21201d; --bg: #1a1917; --surface-2: #292724;
+    --line: #37342f; --line-soft: #2c2a26;
+    --ink: #e4e1d9; --ink-soft: #a29c91; --ink-faint: #7c766c;
+    --blue: #8cb4d4; --blue-deep: #aecbe3; --blue-tint: #23303c;
+    --warm: #e0a06d; --warm-tint: #3a2a1c;
+    --on-blue: #171614; --focus: #8cb4d4;
+    --glow: rgba(140, 180, 212, .14);
+    --solid-glow: rgba(23, 22, 20, .12);
+    --nav-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+    --poster-rule: rgba(23, 22, 20, .1);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+
+  .wrap {
+    max-width: 1120px; margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  @media (min-width: 720px) {
+    .wrap { padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
+  }
+  section { position: relative; overflow: hidden; border-top: 1px solid var(--line); padding-block: 64px; background: var(--surface); }
+  @media (min-width: 720px) { section { padding-block: var(--section); } }
+  section > .wrap { position: relative; z-index: 1; }
+
+  .label {
+    display: inline-block; font-family: var(--font-mono); font-weight: 500; font-size: 10.5px;
+    line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; color: var(--warm);
+  }
+  h1 { font-family: var(--font-display); font-weight: 200; font-size: clamp(34px, 6vw, 56px); line-height: 1.08; letter-spacing: -.028em; text-wrap: balance; color: var(--ink); }
+  h2 { font-family: var(--font-display); font-weight: 300; font-size: clamp(26px, 4vw, 34px); line-height: 1.16; letter-spacing: -.02em; text-wrap: balance; color: var(--ink); }
+  h3 { font-family: var(--font-display); font-weight: 500; font-size: 20px; line-height: 1.35; letter-spacing: -.01em; color: var(--ink); }
+  .sub { font-size: 19px; line-height: 1.55; color: var(--ink-soft); max-width: 36em; }
+  .lede { font-size: 17px; color: var(--ink-soft); max-width: 40em; }
+  .small { font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--font-body); font-weight: 500; font-size: 16px; line-height: 1;
+    padding: 16px 24px; border-radius: var(--r-md); border: 1px solid var(--blue);
+    background: var(--blue); color: var(--on-blue); text-decoration: none; cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease;
+  }
+  .btn:hover { background: var(--blue-deep); border-color: var(--blue-deep); color: var(--on-blue); }
+  .btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+  .btn-sm { padding: 11px 18px; font-size: 15px; }
+
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 20; background: var(--surface); box-shadow: var(--nav-shadow); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .brand svg { height: 34px; width: auto; display: block; }
+  .brand span { font-family: var(--font-display); font-weight: 300; font-size: 20px; letter-spacing: -.02em; white-space: nowrap; }
+  .nav ul { display: none; gap: 28px; }
+  .nav ul a { font-size: 15px; color: var(--ink-soft); text-decoration: none; }
+  .nav ul a:hover { color: var(--blue); }
+  @media (min-width: 1040px) { .nav ul { display: flex; } }
+  @media (max-width: 520px) { .brand span { display: none; } }
+  .mk-b { fill: none; stroke: var(--blue); stroke-linejoin: round; }
+  .mk-w { fill: var(--warm); }
+
+  /* hero */
+  .hero { border-top: 0; background: var(--bg); }
+  .glow { position: absolute; width: 520px; height: 520px; right: -140px; top: -180px; border-radius: 50%; background: var(--glow); filter: blur(80px); pointer-events: none; z-index: 0; }
+  .hero-grid { display: grid; gap: 48px; align-items: start; }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 64px; } }
+  .hero-copy { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .hero-copy .label { margin-bottom: -8px; }
+  .points { display: grid; gap: 0; border-top: 1px solid var(--line); margin-top: 8px; }
+  @media (min-width: 560px) { .points { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+  .points li {
+    display: grid; grid-template-columns: 8px 1fr; gap: 14px; align-items: start;
+    padding: 16px 0; border-bottom: 1px solid var(--line-soft); font-size: 15px; line-height: 1.5; color: var(--ink);
+  }
+  @media (min-width: 560px) { .points li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  .points li::before { content: ""; width: 8px; height: 8px; margin-top: 6px; background: var(--warm); border-radius: 1px; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+  .cta-row .small { max-width: 24em; }
+
+  /* briefing card */
+  .brief {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+    padding: 28px; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  }
+  .brief .label { margin-bottom: 8px; }
+  .brief .q { display: grid; grid-template-columns: 110px 1fr; gap: 4px 16px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--line-soft); }
+  .brief .q span { font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); }
+  .brief .q p { font-family: var(--font-display); font-weight: 300; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
+  .brief .ret { margin-top: 8px; padding: 20px; background: var(--blue-tint); border-radius: var(--r-md); display: flex; flex-direction: column; gap: 6px; }
+  .brief .ret span { font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+  .brief .ret p { font-family: var(--font-display); font-weight: 300; font-size: 22px; line-height: 1.25; letter-spacing: -.02em; color: var(--blue); }
+  .brief .foot { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); border-top: 1px solid var(--line-soft); padding-top: 16px; margin-top: 8px; }
+  @media (max-width: 420px) { .brief .q { grid-template-columns: 1fr; } }
+
+  .head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 48px; max-width: 40em; }
+  .head .label { margin-bottom: -4px; }
+
+  /* pain rows */
+  .why { border-top: 1px solid var(--line); }
+  .why li { display: grid; gap: 8px 48px; padding: 28px 0; border-bottom: 1px solid var(--line-soft); }
+  @media (min-width: 860px) { .why li { grid-template-columns: 200px 1fr; align-items: baseline; padding: 36px 0; } }
+  .why .tag { font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--warm); }
+  .why p { font-family: var(--font-display); font-weight: 300; font-size: clamp(22px, 3.2vw, 32px); line-height: 1.25; letter-spacing: -.02em; max-width: 28em; text-wrap: balance; color: var(--ink); }
+  .why .soft { color: var(--ink-soft); }
+  .closing { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 28px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .closing p.big { font-family: var(--font-display); font-weight: 300; font-size: 22px; line-height: 1.3; letter-spacing: -.01em; max-width: 26em; color: var(--ink); }
+
+  /* steps */
+  .steps { display: grid; gap: 0; border-top: 1px solid var(--line); counter-reset: s; }
+  @media (min-width: 860px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .step { display: flex; flex-direction: column; gap: 12px; padding: 28px 0; border-bottom: 1px solid var(--line-soft); }
+  @media (min-width: 860px) {
+    .step { padding: 32px 28px 8px 0; border-bottom: 0; }
+    .step + .step { padding-left: 28px; border-left: 1px solid var(--line-soft); }
+  }
+  .step .tag { font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; letter-spacing: .12em; color: var(--ink-faint); text-transform: uppercase; }
+  .step .tag::before { counter-increment: s; content: var(--step-word) " 0" counter(s); }
+  .step h3 { color: var(--blue); }
+  .step p { font-size: 15px; line-height: 1.65; color: var(--ink-soft); }
+  .rule { margin-top: 48px; display: grid; gap: 8px 40px; padding: 28px; border: 1px solid var(--blue); border-radius: var(--r-lg); background: var(--blue-tint); }
+  @media (min-width: 860px) { .rule { grid-template-columns: 200px 1fr; align-items: baseline; } }
+  .rule .label { color: var(--blue); }
+  .rule p { font-family: var(--font-display); font-weight: 300; font-size: clamp(22px, 3vw, 28px); line-height: 1.3; letter-spacing: -.02em; color: var(--blue); max-width: 30em; }
+  .rule p span { display: block; margin-top: 10px; font-family: var(--font-body); font-size: 15.5px; line-height: 1.6; letter-spacing: 0; color: var(--ink-soft); }
+
+  /* diagrama das 7 frentes */
+  .route { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 24px; }
+  .route::before { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; height: 1px; background: var(--blue); }
+  .route li { position: relative; padding-top: 24px; padding-right: 8px; font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+  .route li::before { content: ""; position: absolute; left: 0; top: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--surface); border: 1px solid var(--blue); }
+  .route li:first-child::before { background: var(--warm); border-color: var(--warm); }
+  .route li:last-child::before { background: var(--blue); }
+  .route li b { display: block; margin-top: 4px; font-weight: 500; color: var(--ink); }
+  .map { display: grid; gap: 16px; }
+  @media (min-width: 960px) {
+    .map { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .map .f1 { grid-column: 1; grid-row: 1 / span 2; }
+    .map .f2 { grid-column: 2; grid-row: 1; }
+    .map .f3 { grid-column: 3 / span 2; grid-row: 1; }
+    .map .f4 { grid-column: 2 / span 3; grid-row: 2; }
+    .map .across { grid-column: 1 / -1; grid-row: 3; }
+    .map .f5 { grid-column: 1 / -1; grid-row: 4; }
+    .map .f6 { grid-column: 1 / -1; grid-row: 5; }
+    .map .f7 { grid-column: 1 / -1; grid-row: 6; }
+  }
+  .fr { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .fr .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .fr .n { font-family: var(--font-display); font-weight: 200; font-size: 34px; line-height: 1; letter-spacing: -.02em; color: var(--blue); font-variant-numeric: tabular-nums; }
+  .fr .where { font-family: var(--font-mono); font-weight: 500; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--warm); }
+  .fr h3 { font-size: 19px; }
+  .fr ul { display: grid; gap: 6px; margin-top: 4px; }
+  .fr li { display: grid; grid-template-columns: 12px 1fr; gap: 8px; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+  .fr li::before { content: ""; width: 6px; height: 1px; background: var(--blue); margin-top: .8em; }
+  .fr.base { border-color: var(--blue); }
+  .across { display: none; }
+  @media (min-width: 960px) { .across { display: flex; align-items: center; gap: 16px; margin-top: 16px; } }
+  .across::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  @media (min-width: 960px) {
+    .fr.band { display: grid; grid-template-columns: 56px minmax(0, 260px) 1fr; gap: 8px 28px; align-items: start; background: var(--bg); }
+    .fr.band .top { display: contents; }
+    .fr.band .n { grid-column: 1; grid-row: 1 / span 2; }
+    .fr.band .where { display: none; }
+    .fr.band h3 { grid-column: 2; grid-row: 1; }
+    .fr.band ul { grid-column: 3; grid-row: 1 / span 2; margin-top: 0; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  }
+  .map-note { margin-top: 28px; }
+
+  /* produtos fora e para quem é */
+  .excl { margin-top: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 28px; display: grid; gap: 20px; }
+  @media (min-width: 860px) { .excl { grid-template-columns: 200px 1fr; gap: 8px 40px; align-items: baseline; } }
+  .excl ul { display: grid; gap: 0; border-top: 1px solid var(--line-soft); }
+  @media (min-width: 560px) { .excl ul { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+  .excl li { padding: 14px 0; border-bottom: 1px solid var(--line-soft); font-size: 16px; color: var(--ink); }
+  .excl .ok { grid-column: 1 / -1; font-size: 15px; color: var(--ink-soft); }
+  .fit { display: grid; gap: 24px; margin-top: 64px; }
+  @media (min-width: 860px) { .fit { grid-template-columns: 1fr 1fr; gap: 32px; } }
+  .fit > div { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; display: flex; flex-direction: column; gap: 16px; min-width: 0; background: var(--surface); }
+  .fit .yes { border-color: var(--blue); }
+  .fit h3 { font-weight: 300; font-size: 26px; letter-spacing: -.02em; }
+  .fit .yes h3 { color: var(--blue); }
+  .fit .no h3 { color: var(--ink-soft); }
+  .fit ul { display: grid; gap: 0; border-top: 1px solid var(--line-soft); }
+  .fit li { display: grid; grid-template-columns: 12px 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); font-size: 15.5px; line-height: 1.5; color: var(--ink); }
+  .fit li::before { content: ""; width: 8px; height: 8px; margin-top: 7px; border-radius: 1px; background: var(--blue); }
+  .fit .no li { color: var(--ink-soft); }
+  .fit .no li::before { background: transparent; border: 1px solid var(--ink-faint); }
+
+  /* antes e depois */
+  .alt { background: var(--bg); }
+  .ba { display: grid; gap: 24px; }
+  @media (min-width: 860px) { .ba { grid-template-columns: 1fr 1fr; gap: 32px; } }
+  .ba > div { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .ba .before { background: var(--surface-2); }
+  .ba .after { background: var(--surface); border-color: var(--blue); }
+  .ba p.t { font-family: var(--font-display); font-weight: 300; font-size: 24px; line-height: 1.25; letter-spacing: -.02em; color: var(--ink); }
+  .ba .before p.t { color: var(--ink-soft); }
+  .bridge { margin-top: 32px; font-size: 17px; color: var(--ink-soft); max-width: 40em; }
+
+  /* vídeo */
+  .video-grid { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 960px) { .video-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; } }
+  .video-copy { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; min-width: 0; }
+  .video-copy .label { margin-bottom: -6px; }
+  .poster {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between;
+    aspect-ratio: 16 / 9; max-width: 100%; padding: 20px 24px; border-radius: var(--r-lg);
+    background: var(--blue-deep); color: var(--on-blue); text-decoration: none; overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .poster::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 31px, var(--poster-rule) 31px 32px); pointer-events: none; }
+  .poster > span { position: relative; z-index: 1; }
+  .poster-top, .poster-bot { font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
+  .poster .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; background: var(--on-blue); display: grid; place-items: center; transition: transform .2s ease; }
+  .poster .play::after { content: ""; margin-left: 5px; border-left: 20px solid var(--blue-deep); border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+  .poster:hover .play { transform: translate(-50%, -50%) scale(1.06); }
+
+  /* equipe */
+  .people { display: grid; gap: 24px; align-items: start; }
+  @media (min-width: 960px) { .people { grid-template-columns: 1fr 1fr; gap: 32px; } }
+  .person { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; display: flex; flex-direction: column; gap: 16px; background: var(--surface); min-width: 0; }
+  .person .label { margin-bottom: -4px; }
+  .pname { font-family: var(--font-display); font-weight: 300; font-size: clamp(30px, 4vw, 40px); line-height: 1.1; letter-spacing: -.02em; }
+  .person .role { font-size: 17px; color: var(--ink); line-height: 1.5; }
+  .person .bio { font-size: 15px; color: var(--ink-soft); line-height: 1.65; }
+  .stats { margin: 8px 0 0; display: grid; gap: 0 24px; border-top: 1px solid var(--line); }
+  @media (min-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } }
+  .stats div { padding: 16px 0; border-bottom: 1px solid var(--line-soft); min-width: 0; }
+  .stats dt { font-family: var(--font-display); font-weight: 200; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; letter-spacing: -.02em; color: var(--blue); font-variant-numeric: tabular-nums; }
+  .stats dd { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+  .cv { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); }
+  .cv summary { cursor: pointer; list-style: none; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+  .cv summary::-webkit-details-marker { display: none; }
+  .cv summary::marker { content: ""; }
+  .cv summary::after { content: "+"; font-size: 16px; line-height: 1; }
+  .cv[open] summary::after { content: "\2212"; }
+  .cv-body { padding: 4px 18px 8px; border-top: 1px solid var(--line); }
+  .cv .row { display: grid; gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--line-soft); font-size: 15px; line-height: 1.55; color: var(--ink); }
+  .cv .row:last-child { border-bottom: 0; }
+  @media (min-width: 560px) { .cv .row { grid-template-columns: 124px 1fr; } }
+  .cv .when { font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--ink-faint); padding-top: 3px; }
+  .cv .row > div { min-width: 0; }
+  .cv .row p { margin-top: 4px; color: var(--ink-soft); font-size: 14.5px; }
+  .cv .row ul { margin-top: 8px; display: grid; gap: 6px; }
+  .cv .row li { display: grid; grid-template-columns: 12px 1fr; gap: 8px; color: var(--ink-soft); font-size: 14.5px; }
+  .cv .row li::before { content: ""; width: 6px; height: 1px; background: var(--blue); margin-top: .8em; }
+  .plink { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--blue); text-decoration: none; border-bottom: 1px solid var(--line); align-self: flex-start; }
+  .plink:hover { border-bottom-color: var(--blue); }
+  .fnote { margin-top: 24px; }
+
+  /* faixa sólida */
+  .solid { background: var(--blue-deep); color: var(--on-blue); border-top: 0; }
+  .solid h2 { font-weight: 200; font-size: clamp(30px, 5vw, 44px); color: var(--on-blue); }
+  .solid .lede { color: var(--on-blue); opacity: .82; margin-top: 16px; }
+  .solid .wa { margin-top: 20px; font-family: var(--font-mono); font-size: 13px; letter-spacing: .04em; color: var(--on-blue); }
+  .solid .wa a { color: var(--on-blue); }
+  .solid-grid { display: grid; gap: 48px; }
+  @media (min-width: 960px) { .solid-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 80px; align-items: start; } }
+  .solid .btn { background: var(--on-blue); color: var(--blue-deep); border-color: var(--on-blue); }
+  .solid .btn:hover { background: transparent; color: var(--on-blue); border-color: var(--on-blue); }
+  .solid :focus-visible { outline-color: var(--on-blue); }
+  .solid .glow { background: var(--solid-glow); right: auto; left: -180px; top: auto; bottom: -260px; }
+  .form { display: grid; gap: 20px; }
+  @media (min-width: 560px) { .form { grid-template-columns: 1fr 1fr; } .form .full { grid-column: 1 / -1; } }
+  .fld { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .fld label { font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; opacity: .85; color: var(--on-blue); }
+  .fld input {
+    font: inherit; font-size: 16px; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 16px; width: 100%; margin: 0; box-shadow: none;
+  }
+  .fld input::placeholder { color: var(--ink-faint); }
+  .fld input:focus-visible { outline: 2px solid var(--on-blue); outline-offset: 1px; }
+  .form-note { font-size: 14px; line-height: 1.5; min-height: 1.5em; opacity: .9; color: var(--on-blue); }
+
+  /* rodapé */
+  footer { border-top: 1px solid var(--line); background: var(--surface-2); padding-block: 40px; }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  footer .small { color: var(--ink-soft); }
+  .theme { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
+  .theme button {
+    font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+    background: transparent; color: var(--ink-soft); border: 0; border-radius: 0; padding: 10px 14px; cursor: pointer; margin: 0;
+  }
+  .theme button + button { border-left: 1px solid var(--line); }
+  .theme button[aria-pressed="true"] { background: var(--blue-tint); color: var(--blue); }
+
+  @media (prefers-reduced-motion: reduce) { .btn, .poster .play { transition: none; } }
+}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div id="bel" lang="en" style="--step-word: 'Step'">
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#bel-top" aria-label="Brazil Entry Lab, home">
+    <svg viewBox="0 0 80 64" role="img" aria-hidden="true">
+      <path class="mk-b" d="M4 24V6H76V58H4V40" stroke-width="4"/>
+      <path class="mk-b" d="M13 32L40 11L67 32L40 53Z" stroke-width="2"/>
+      <circle class="mk-w" cx="13" cy="32" r="6"/>
+      <g class="mk-b" stroke-width="2"><path d="M26.5 26V38M26.5 26H30.2C32 26 33 27 33 29C33 31 32 32 30.2 32H26.5M30.2 32C32.2 32 33.5 33 33.5 35C33.5 37 32.2 38 30.2 38H26.5"/><path d="M44 26H38V38H44M38 32H43.2"/><path d="M48.5 26V38H54.5"/></g>
+    </svg>
+      <span>Brazil Entry Lab</span>
+    </a>
+    <ul><li><a href="#bel-como">How it works</a></li><li><a href="#bel-frentes">The 7 fronts</a></li><li><a href="#bel-publico">Who it is for</a></li><li><a href="#bel-marca">Your brand</a></li><li><a href="#bel-equipe">Team</a></li></ul>
+    <a class="btn btn-sm" href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20request%20the%20free%20product%20research%20in%20China." target="_blank" rel="noopener">Free research</a>
+  </div>
+</header>
+
+<main id="bel-top">
+  <!-- 1. Acima da dobra -->
+  <section class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="label">Your international trade agent</span>
+        <h1>No matter what you buy, we find your product cheaper in China.</h1>
+        <p class="sub">A solutions hub for companies doing business with China. From product research to arrival at the port in Brazil, BEL handles your import across 7 fronts:</p>
+        <ul class="points"><li>Sourcing and cost reduction</li><li>Full or shared container</li><li>Logistics up to the port</li><li>Cargo insurance</li><li>Legal and documentation support</li><li>Direct import or via a trading company</li><li>Financing</li></ul>
+        <div class="cta-row">
+          <a class="btn" href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20request%20the%20free%20product%20research%20in%20China." target="_blank" rel="noopener">Get my free research <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <p class="small">Free product and price research in China.</p>
+        </div>
+      </div>
+      <div class="brief" role="group" aria-label="How to request the free research">
+        <span class="label">How to request your research</span>
+        <div class="q"><span>Product</span><p>What do you buy?</p></div><div class="q"><span>Volume</span><p>What quantity?</p></div><div class="q"><span>Cost</span><p>How much do you pay?</p></div>
+        <div class="ret"><span>Our reply</span><p>A proposal, if we find a price lower than yours.</p></div>
+        <p class="foot">You answer on WhatsApp</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Problema e agitação -->
+  <section id="bel-custo">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">The cost of importing</span>
+        <h2>Importing from China is easier than you think.</h2>
+        <p class="lede">You tell us what you buy and what you pay today. BEL handles the rest, from China to the port in Brazil.</p>
+      </div>
+      <ul class="why"><li><span class="tag">The price</span><p>Whether or not you already have a supplier in China, we find your product cheaper.</p></li><li><span class="tag">The process</span><p>Paperwork, freight, insurance and financing, each handled a different way. <span class="soft">When nobody coordinates the route, delays and mistakes show up at the port.</span></p></li><li><span class="tag">Supplier risk</span><p>End-to-end support and a contact in Brazil to help you from the order to receiving the cargo.</p></li></ul>
+      <div class="closing">
+        <div>
+          <span class="label">What BEL does</span>
+          <p class="big" style="margin-top:8px">We find the right supplier at the right price, and handle your import across 7 fronts.</p>
+          <p class="small" style="margin-top:12px">Sourcing and cost reduction, full or shared container, logistics, cargo insurance, legal and documentation support, direct import or via a trading company, and financing. If we cannot beat the price you pay today, we make no offer.</p>
+        </div>
+        <a class="btn" href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20request%20the%20free%20product%20research%20in%20China." target="_blank" rel="noopener">Get my free research</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Como funciona e a regra do sourcing -->
+  <section id="bel-como">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">How it works</span>
+        <h2>From product research to the port, in four steps.</h2>
+        <p class="lede">Tell us what you buy, the quantity and what you pay today. Our agent in China does the rest.</p>
+      </div>
+      <ol class="steps"><li class="step"><span class="tag"></span><h3>Free research</h3><p>You tell us what you buy, in what quantity and what you pay today. That is the price we need to beat.</p></li><li class="step"><span class="tag"></span><h3>Sourcing in China</h3><p>Our agent in China searches for the same product among certified suppliers and compares it with your price.</p></li><li class="step"><span class="tag"></span><h3>A proposal, if it beats your price</h3><p>If we find a lower price, you get a proposal with the fronts your operation needs.</p></li><li class="step"><span class="tag"></span><h3>Purchase, shipping and port</h3><p>You approve, our agent closes the purchase and exports, and the cargo arrives at the port in Brazil.</p></li></ol>
+      <div class="rule">
+        <span class="label">The rule</span>
+        <p>There is only a proposal if the price is lower than what you pay today.<span>If we cannot beat your price, we tell you and offer nothing. Asking for the research carries no risk.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. As 7 frentes (diagrama) -->
+  <section id="bel-frentes" class="alt">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="head">
+        <span class="label">BEL's 7 fronts</span>
+        <h2>Everything your import needs, from China to the port in Brazil.</h2>
+        <p class="lede">The diagram shows where each front works along your cargo's route. The proposal includes only the fronts your operation needs.</p>
+      </div>
+      <ol class="route" aria-hidden="true"><li>Origin<b>In China</b></li><li>Departure<b>Shipping</b></li><li>Route<b>In transit</b></li><li>Destination<b>Port in Brazil</b></li></ol>
+      <div class="map">
+        <article class="fr f1 base"><div class="top"><span class="n">01</span><span class="where">In China</span></div><h3>Sourcing and cost reduction</h3><ul><li>Supplier research by our agent in China</li><li>Comparison with the price you pay today</li><li>A proposal only if the price is lower</li><li>Certified suppliers</li><li>Customization with your brand</li><li>Purchase and export by our agent</li></ul></article>
+<article class="fr f2"><div class="top"><span class="n">02</span><span class="where">At shipping</span></div><h3>Full or shared container</h3><ul><li>Full container (FCL), for large and recurring volume</li><li>Shared container (LCL), when the volume does not fill a container</li></ul></article>
+<article class="fr f3"><div class="top"><span class="n">03</span><span class="where">China to port</span></div><h3>Logistics operation</h3><ul><li>Pickup of the goods at the supplier</li><li>International freight</li><li>Customs clearance in Brazil</li><li>Scope up to arrival at the port</li></ul></article>
+<article class="fr f4"><div class="top"><span class="n">04</span><span class="where">On the route</span></div><h3>Cargo insurance</h3><ul><li>Cargo insurance during transport</li><li>Available even if you import on your own</li></ul></article>
+<article class="fr f5 band"><div class="top"><span class="n">05</span><span class="where">Whole operation</span></div><h3>Legal and documentation support</h3><ul><li>Partnership with a law firm</li><li>Import documentation</li><li>Follow-up of the import process</li><li>Guidance on your product's requirements</li></ul></article>
+<article class="fr f6 band"><div class="top"><span class="n">06</span><span class="where">Whole operation</span></div><h3>Direct import or via a trading company</h3><ul><li>Direct, if you already hold an import license</li><li>Through a partner trading company, if you have no license or prefer not to import in your own name</li></ul></article>
+<article class="fr f7 band"><div class="top"><span class="n">07</span><span class="where">Whole operation</span></div><h3>Financing</h3><ul><li>Help finding the right financing for the operation</li><li>Partners with contacts at banking agents</li></ul></article>
+
+        <p class="across label">Across the whole operation</p>
+      </div>
+      <p class="small map-note">It is not a fixed package: the proposal includes only the fronts that fit your volume, your product and your import license.</p>
+      <div class="cta-row" style="margin-top:32px"><a class="btn" href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20request%20the%20free%20product%20research%20in%20China." target="_blank" rel="noopener">Get my free research</a></div>
+    </div>
+  </section>
+
+  <!-- 5. Produtos fora e para quem é -->
+  <section id="bel-publico">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Who it is for</span>
+        <h2>For companies that already import from China or want to start.</h2>
+        <p class="lede">We help bring in almost anything. Here is what stays out and who BEL is built for.</p>
+      </div>
+      <div class="excl">
+        <span class="label">What we do not bring</span>
+        <ul><li>Products that require an Anvisa technical standard</li><li>High-risk chemicals</li><li>Fuels</li><li>Fertilizers</li><li class="ok">Apart from these, we help bring in anything.</li></ul>
+      </div>
+      <div class="fit">
+        <div class="yes"><h3>Who it is for</h3><ul><li>Wholesalers and distributors of consumer goods for resale</li><li>Medical supply distributors</li><li>Electrical supply distributors</li><li>Construction material distributors</li><li>Retailers of higher-value products</li><li>Brazilian trading companies</li></ul></div>
+        <div class="no"><h3>Who it is not for</h3><ul><li>Telecom</li><li>Pharmaceutical</li><li>Large-scale manufacturing</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Personalização (antes, depois, ponte) -->
+  <section class="alt" id="bel-marca">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Product customization</span>
+        <h2>Put your brand on the imported product and receive it in Brazil ready to sell.</h2>
+      </div>
+      <div class="ba">
+        <div class="before"><span class="label">Before</span><p class="t">Generic product, the same as everyone else's, competing on price alone.</p></div>
+        <div class="after"><span class="label">After</span><p class="t">A product with your brand, ready to sell in Brazil.</p></div>
+      </div>
+      <p class="bridge">We handle the customization with the supplier in China. You approve it and receive the finished product.</p>
+      <div class="cta-row" style="margin-top:32px"><a class="btn" href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20request%20the%20free%20product%20research%20in%20China." target="_blank" rel="noopener">Get my free research</a></div>
+    </div>
+  </section>
+
+  <!-- 7. Vídeo -->
+  <section id="bel-video">
+    <div class="wrap video-grid">
+      <div class="video-copy">
+        <span class="label">Interview</span>
+        <h2>Hear Icaro Moro talk about importing.</h2>
+        <p class="lede">An interview about importing, so you can get to know who is behind the operation.</p>
+        <div><a class="btn" href="https://www.youtube.com/watch?v=kUS2RjGar-c&amp;t=205s" target="_blank" rel="noopener">Watch on YouTube <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+      </div>
+      <a class="poster" href="https://www.youtube.com/watch?v=kUS2RjGar-c&amp;t=205s" target="_blank" rel="noopener" aria-label="Watch the interview with Icaro Moro on YouTube">
+        <span class="poster-top">Icaro Moro · Interview</span>
+        <span class="play" aria-hidden="true"></span>
+        <span class="poster-bot">Opens on YouTube at 03:25</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 8. Equipe -->
+  <section id="bel-equipe" style="background:var(--bg)">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">The team</span>
+        <h2>Who is behind the operation.</h2>
+        <p class="lede">Sales and growth professionals with years of B2B experience in Brazil and on the Brazil–China corridor.</p>
+      </div>
+
+    <div class="people">
+      <article class="person">
+        <span class="label">Hunting and complex sales</span>
+        <h3 class="pname">Icaro Moro</h3>
+        <p class="role">12 years in B2B sales, from sales assistant to national manager.</p>
+        <p class="bio">Opens operations from zero, validates the process by selling, then scales with a team and channels. At Axton Global he validated the Brazil operation, built the team and kept the largest accounts and key partners. The product: import credit insured by Sinosure for Brazilian importers, on the Brazil–China corridor.</p>
+        <dl class="stats">
+          <div><dt>Tens of millions of USD</dt><dd>in approved credit for Brazilian importers*</dd></div>
+          <div><dt>US$ 10k+</dt><dd>average ticket*</dd></div>
+          <div><dt>45 days</dt><dd>sales cycle in Brazil, against 60 abroad (25% shorter)*</dd></div>
+          <div><dt>10+</dt><dd>channel partners, source of the main opportunities*</dd></div>
+        </dl>
+        <details class="cv">
+          <summary>Read the full CV</summary>
+          <div class="cv-body">
+            <div class="row"><span class="when">Aug 2026 – now</span><div><b>IcaroMoro.com</b> · Independent B2B Sales Consultant<p>Sales diagnostics, sales process and commercial operation from scratch for partners and founders, including international companies opening in Brazil.</p></div></div>
+            <div class="row"><span class="when">Apr 2025 – Jul 2026</span><div><b>Axton Global</b> · Brazil Sales Lead<p>Import credit insured by Sinosure for Brazilian importers, on the Brazil–China corridor.</p>
+              <ul>
+                <li>Joined as a salesperson, made the first sale in week four and sold every month after.</li>
+                <li>Validated the Brazil operation and documented the sales process from what worked one to one with clients.</li>
+                <li>Hired and trained the sales team, selling in parallel to keep the operation running.</li>
+                <li>Stayed as sales lead, responsible for the largest accounts and key partners.</li>
+                <li>Built the partner channel (10+), responsible for the largest contracts closed in Brazil*.</li>
+                <li>Ran consultative, complex sales with financial decision makers and owners of importing companies.</li>
+                <li>Brand spokesperson in Brazil: webinars, interviews, talks and trips to build partnerships in several states.</li>
+                <li>Left the team and processes running without his direct involvement in sales.</li>
+              </ul></div></div>
+            <div class="row"><span class="when">Oct 2024 – Feb 2025</span><div><b>JackLeckerman</b> · Sales Consultant<p>Sponsorships and seats for premium biotech and pharma events in Latin America. Sales to Mexico, Colombia and Brazil, in Spanish and Portuguese.</p></div></div>
+            <div class="row"><span class="when">2018 – Apr 2024</span><div><b>B2B content marketing</b> · career transition<p>Content strategy and lead generation in support of sales, at Bitso, ID\TBWA and Plural Sales.</p></div></div>
+            <div class="row"><span class="when">Sep 2017 – Aug 2018</span><div><b>Rock Content</b> · Senior Sales Consultant<p>Complex sales (SPIN Selling, MEDDIC) to higher education institutions. 131% of target in the first quarter and target hit every quarter of 2018. Promoted to senior after 4 months. Largest contract R$ 120k a year, 0% churn in the last year.</p></div></div>
+            <div class="row"><span class="when">Aug 2016 – Aug 2017</span><div><b>Climatempo</b> · Account Executive<p>Weather consultancy for retail, energy and agribusiness, across the full sales cycle. Went from 72% of target in one quarter to 150% in the next.</p></div></div>
+            <div class="row"><span class="when">Jan 2014 – Jun 2016</span><div><b>Simple Pack (CRM)</b> · Account Executive and Salesperson<p>Grew the client portfolio by over 100% in 6 months, with 22.5% growth in revenue.</p></div></div>
+            <div class="row"><span class="when">Jan 2013 – Jan 2014</span><div><b>Sales Assistant</b><p>Prospecting and meeting scheduling support, with a 10% increase in qualified leads handed to sales.</p></div></div>
+            <div class="row"><span class="when">Skills</span><div><p>Hunting and active prospecting · consultative and complex sales (SPIN, MEDDIC, GPCT) · channel partnerships · building a sales process · managing and training sellers · negotiation with decision makers · credit and foreign trade.</p></div></div>
+            <div class="row"><span class="when">Education</span><div><p>MBA in Business Innovation, FIAP (2017–2018) · Commercial Management degree, Universidade Municipal de São Caetano do Sul (2013–2015) · Empretec, Sebrae (2015).</p></div></div>
+            <div class="row"><span class="when">Languages</span><div><p>Portuguese (native) · English (fluent) · Spanish (fluent)</p></div></div>
+          </div>
+        </details>
+        <a class="plink" href="https://www.linkedin.com/in/icaromoro" target="_blank" rel="noopener">linkedin.com/in/icaromoro</a>
+      </article>
+
+      <article class="person">
+        <span class="label">Growth and consultative sales</span>
+        <h3 class="pname">Adam Araujo</h3>
+        <p class="role">7+ years in sales and growth, from prospecting to leading teams.</p>
+        <p class="bio">Strategist who turns copy and funnels into revenue. Has sold high-ticket products, led five teams and taught copywriting to more than 70 people. Based in Belo Horizonte, Brazil.</p>
+        <dl class="stats">
+          <div><dt>R$ 20k</dt><dd>average ticket in high-ticket consultative sales</dd></div>
+          <div><dt>4 of 4</dt><dd>monthly goals hit in the first four months at ROI Ventures</dd></div>
+          <div><dt>5 teams</dt><dd>led, with a culture of testing to raise conversion</dd></div>
+          <div><dt>70+ people</dt><dd>trained in copywriting</dd></div>
+        </dl>
+        <details class="cv">
+          <summary>Read the full CV</summary>
+          <div class="cv-body">
+            <div class="row"><span class="when">May 2026 – Sep 2026</span><div><b>ROI Ventures</b> · Senior Account Executive<p>Consultative sales of high-ticket info products, with an average ticket of R$ 20k and the goal hit in all 4 months. Copy for the partners' Stories generated over R$ 100k. Supported the development of the sales and SDR teams.</p></div></div>
+            <div class="row"><span class="when">Apr 2019 – now</span><div><b>AA Estratégias Digitais</b> · CEO and Growth Strategist<p>Helps small and medium businesses grow revenue: value proposition, target audience, conversion funnels, copywriting, paid traffic, email marketing and channel integration, always focused on ROI.</p></div></div>
+            <div class="row"><span class="when">Feb 2021 – Sep 2021</span><div><b>Plusdin</b> (Etus Mídia Group) · Business Development Lead
+              <ul>
+                <li>Digital accounts manager and leader of the Content, Retention, SEO, BI and Paid Traffic teams.</li>
+                <li>R$ 500k a month in revenue from copy in the blog's push notifications.</li>
+                <li>Copy and content tests to lift conversion, lower CAC and raise customer LTV.</li>
+                <li>A monthly copywriting training for every employee.</li>
+              </ul></div></div>
+            <div class="row"><span class="when">Sep 2018 – Apr 2019</span><div><b>Samba Tech</b> · Commercial Analyst<p>Inbound and outbound prospecting and consultative sales of streaming platforms and apps to mid-size and large companies, using GPCT. Trained the sales team.</p></div></div>
+            <div class="row"><span class="when">Oct 2017 – Dec 2017</span><div><b>Rock Content</b> · Senior Inside Sales Representative<p>Consultative sales of content marketing strategy to small and medium businesses, with GPCT and SPIN Selling, also working as an SDR.</p></div></div>
+            <div class="row"><span class="when">Skills</span><div><p>Copywriting · conversion funnels · consultative and high-ticket sales · inbound and outbound prospecting · SPIN Selling · GPCT · paid traffic · email marketing · SEO · content strategy · CAC and LTV · OKRs · Google Analytics · team leadership.</p></div></div>
+            <div class="row"><span class="when">Languages</span><div><p>Portuguese (native) · English and Spanish (intermediate)</p></div></div>
+          </div>
+        </details>
+        <a class="plink" href="https://www.linkedin.com/in/adam-araujo-" target="_blank" rel="noopener">linkedin.com/in/adam-araujo-</a>
+      </article>
+    </div>
+    <p class="small fnote">* Real figures cannot be disclosed under a confidentiality agreement (NDA) with Axton Global.</p>
+    </div>
+  </section>
+
+  <!-- 9. Pesquisa gratuita: faixa sólida -->
+  <section class="solid" id="bel-pesquisa">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap solid-grid">
+      <div>
+        <span class="label">Free research</span>
+        <h2>Request your free product research in China now.</h2>
+        <p class="lede">Tell us what you buy, the quantity and what you pay today. If we find a lower price, you get a proposal. If not, we make no offer.</p>
+        <p class="wa">WhatsApp: <a href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20request%20the%20free%20product%20research%20in%20China." target="_blank" rel="noopener">+55 31 99562-3957</a></p>
+      </div>
+      <form class="form" id="bel-lead" novalidate>
+<div class="fld"><label for="bel-f-name">Your name</label><input id="bel-f-name" name="name" type="text" autocomplete="name" required></div>
+<div class="fld"><label for="bel-f-company">Company</label><input id="bel-f-company" name="company" type="text" autocomplete="organization" required></div>
+<div class="fld full"><label for="bel-f-buy">What do you buy?</label><input id="bel-f-buy" name="buy" type="text" placeholder="Product or category" required></div>
+<div class="fld"><label for="bel-f-qty">What quantity?</label><input id="bel-f-qty" name="qty" type="text" placeholder="Per order or per month"></div>
+<div class="fld"><label for="bel-f-price">How much do you pay?</label><input id="bel-f-price" name="price" type="text" placeholder="Price per unit"></div>
+        <div class="full"><button class="btn" type="submit">Get my free research</button></div>
+        <p class="form-note full" id="bel-note" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#bel-top" aria-label="Brazil Entry Lab, top">
+      <svg viewBox="0 0 80 64" role="img" aria-hidden="true">
+      <path class="mk-b" d="M4 24V6H76V58H4V40" stroke-width="4"/>
+      <path class="mk-b" d="M13 32L40 11L67 32L40 53Z" stroke-width="2"/>
+      <circle class="mk-w" cx="13" cy="32" r="6"/>
+      <g class="mk-b" stroke-width="2"><path d="M26.5 26V38M26.5 26H30.2C32 26 33 27 33 29C33 31 32 32 30.2 32H26.5M30.2 32C32.2 32 33.5 33 33.5 35C33.5 37 32.2 38 30.2 38H26.5"/><path d="M44 26H38V38H44M38 32H43.2"/><path d="M48.5 26V38H54.5"/></g>
+    </svg>
+        <span>Brazil Entry Lab</span>
+      </a>
+      <p class="small" style="margin-top:8px">End-to-end importing from China</p>
+    </div>
+    <div class="theme" role="group" aria-label="Color theme">
+      <button type="button" data-t="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-t="light" aria-pressed="false">Light</button>
+      <button type="button" data-t="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('bel');
+  if (!root) return;
+  var btns = root.querySelectorAll('.theme button');
+  function apply(t) {
+    var on = (t === 'light' || t === 'dark');
+    if (on) root.setAttribute('data-theme', t); else root.removeAttribute('data-theme');
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === (on ? t : 'auto'))); });
+  }
+  var saved = 'auto';
+  try { saved = localStorage.getItem('bel-theme') || 'auto'; } catch (e) {}
+  apply(saved);
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-t');
+      apply(t);
+      try { localStorage.setItem('bel-theme', t); } catch (e) {}
+    });
+  });
+
+  /* Formulário: valida e abre o WhatsApp do Icaro com a mensagem preenchida */
+  var WA = '5531995623957';
+  var form = document.getElementById('bel-lead'), note = document.getElementById('bel-note');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ids = ['bel-f-name', 'bel-f-company', 'bel-f-buy'];
+    var bad = ids.filter(function (id) { return !document.getElementById(id).value.trim(); });
+    if (bad.length) {
+      note.textContent = 'Please fill in your name, company and what you buy.';
+      document.getElementById(bad[0]).focus();
+      return;
+    }
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var msg = 'Hello, I would like to request the free product research in China.\n' +
+      'Name: ' + v('bel-f-name') + '\n' +
+      'Company: ' + v('bel-f-company') + '\n' +
+      'What I buy: ' + v('bel-f-buy') + '\n' +
+      'Quantity: ' + (v('bel-f-qty') || '-') + '\n' +
+      'What I pay: ' + (v('bel-f-price') || '-');
+    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    note.textContent = 'Opening WhatsApp with your message.';
+    var w = window.open(url, '_blank', 'noopener');
+    if (!w) { window.location.href = url; }
+  });
+})();
+</script>
+</body>
+</html>

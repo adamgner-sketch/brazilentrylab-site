@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brazil Entry Lab · Sell to Brazilian importers</title>
+<meta name="description" content="A dedicated marketing and sales team in Brazil that turns importer demand into purchase orders for Chinese suppliers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;500&family=IBM+Plex+Mono:wght@500&family=Public+Sans:wght@400;500&display=swap">
+<style>
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Todo o CSS fica dentro de #bel (CSS aninhado) para o tema do WordPress não interferir. */
+#bel {
+  --surface: #ffffff; --bg: #f9f8f6; --surface-2: #efece6;
+  --line: #e1ddd5; --line-soft: #ece9e3;
+  --ink: #1c1e21; --ink-soft: #575d63; --ink-faint: #867f74;
+  --blue: #1f4b73; --blue-deep: #12233b; --blue-tint: #e0e6ed;
+  --warm: #c1712f; --warm-tint: #f3dcc3;
+  --on-blue: #faf9f5; --focus: #2c6f9e;
+  --glow: rgba(31, 75, 115, .16);
+  --solid-glow: rgba(250, 249, 245, .10);
+  --nav-shadow: 0 1px 2px rgba(28, 30, 33, .06);
+  --poster-rule: rgba(250, 249, 245, .08);
+  --font-display: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r-md: 6px; --r-lg: 8px;
+  --section: 96px;
+
+  display: block; box-sizing: border-box; width: 100%;
+  background: var(--surface); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.72; text-align: left;
+  -webkit-font-smoothing: antialiased;
+
+  @media (prefers-color-scheme: dark) {
+    &:not([data-theme="light"]) {
+      --surface: #21201d; --bg: #1a1917; --surface-2: #292724;
+      --line: #37342f; --line-soft: #2c2a26;
+      --ink: #e4e1d9; --ink-soft: #a29c91; --ink-faint: #7c766c;
+      --blue: #8cb4d4; --blue-deep: #aecbe3; --blue-tint: #23303c;
+      --warm: #e0a06d; --warm-tint: #3a2a1c;
+      --on-blue: #171614; --focus: #8cb4d4;
+      --glow: rgba(140, 180, 212, .14);
+      --solid-glow: rgba(23, 22, 20, .12);
+      --nav-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+      --poster-rule: rgba(23, 22, 20, .1);
+      color-scheme: dark;
+    }
+  }
+  &[data-theme="dark"] {
+    --surface: #21201d; --bg: #1a1917; --surface-2: #292724;
+    --line: #37342f; --line-soft: #2c2a26;
+    --ink: #e4e1d9; --ink-soft: #a29c91; --ink-faint: #7c766c;
+    --blue: #8cb4d4; --blue-deep: #aecbe3; --blue-tint: #23303c;
+    --warm: #e0a06d; --warm-tint: #3a2a1c;
+    --on-blue: #171614; --focus: #8cb4d4;
+    --glow: rgba(140, 180, 212, .14);
+    --solid-glow: rgba(23, 22, 20, .12);
+    --nav-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+    --poster-rule: rgba(23, 22, 20, .1);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+
+  .wrap {
+    max-width: 1120px; margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  @media (min-width: 720px) {
+    .wrap { padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
+  }
+  section { position: relative; overflow: hidden; border-top: 1px solid var(--line); padding-block: 64px; background: var(--surface); }
+  @media (min-width: 720px) { section { padding-block: var(--section); } }
+  section > .wrap { position: relative; z-index: 1; }
+
+  .label {
+    display: inline-block; font-family: var(--font-mono); font-weight: 500; font-size: 10.5px;
+    line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; color: var(--warm);
+  }
+  h1 { font-family: var(--font-display); font-weight: 200; font-size: clamp(34px, 6vw, 56px); line-height: 1.08; letter-spacing: -.028em; text-wrap: balance; color: var(--ink); }
+  h2 { font-family: var(--font-display); font-weight: 300; font-size: clamp(26px, 4vw, 34px); line-height: 1.16; letter-spacing: -.02em; text-wrap: balance; color: var(--ink); }
+  h3 { font-family: var(--font-display); font-weight: 500; font-size: 20px; line-height: 1.35; letter-spacing: -.01em; color: var(--ink); }
+  .sub { font-size: 19px; line-height: 1.55; color: var(--ink-soft); max-width: 36em; }
+  .lede { font-size: 17px; color: var(--ink-soft); max-width: 40em; }
+  .small { font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--font-body); font-weight: 500; font-size: 16px; line-height: 1;
+    padding: 16px 24px; border-radius: var(--r-md); border: 1px solid var(--blue);
+    background: var(--blue); color: var(--on-blue); text-decoration: none; cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease;
+  }
+  .btn:hover { background: var(--blue-deep); border-color: var(--blue-deep); color: var(--on-blue); }
+  .btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+  .btn-sm { padding: 11px 18px; font-size: 15px; }
+
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 20; background: var(--surface); box-shadow: var(--nav-shadow); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .brand svg { height: 34px; width: auto; display: block; }
+  .brand span { font-family: var(--font-display); font-weight: 300; font-size: 20px; letter-spacing: -.02em; white-space: nowrap; }
+  .nav ul { display: none; gap: 28px; }
+  .nav ul a { font-size: 15px; color: var(--ink-soft); text-decoration: none; }
+  .nav ul a:hover { color: var(--blue); }
+  @media (min-width: 960px) { .nav ul { display: flex; } }
+  @media (max-width: 400px) { .brand span { font-size: 17px; } }
+  .mk-b { fill: none; stroke: var(--blue); stroke-linejoin: round; }
+  .mk-w { fill: var(--warm); }
+
+  /* hero */
+  .hero { border-top: 0; background: var(--bg); }
+  .glow { position: absolute; width: 520px; height: 520px; right: -140px; top: -180px; border-radius: 50%; background: var(--glow); filter: blur(80px); pointer-events: none; z-index: 0; }
+  .hero-grid { display: grid; gap: 48px; align-items: start; }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 64px; } }
+  .hero-copy { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .hero-copy .label { margin-bottom: -8px; }
+  .points { display: grid; gap: 0; border-top: 1px solid var(--line); margin-top: 8px; }
+  @media (min-width: 560px) { .points { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+  .points li {
+    display: grid; grid-template-columns: 8px 1fr; gap: 14px; align-items: start;
+    padding: 16px 0; border-bottom: 1px solid var(--line-soft); font-size: 15px; line-height: 1.5; color: var(--ink);
+  }
+  .points li::before { content: ""; width: 8px; height: 8px; margin-top: 6px; background: var(--warm); border-radius: 1px; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+  .cta-row .small { max-width: 24em; }
+
+  .chart {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+    padding: 28px; display: flex; flex-direction: column; gap: 24px; min-width: 0;
+  }
+  .chart .big { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .chart .num { font-family: var(--font-display); font-weight: 200; font-size: 72px; line-height: 1; letter-spacing: -.03em; color: var(--blue); font-variant-numeric: tabular-nums; }
+  .chart .num sup { font-size: .45em; font-weight: 300; vertical-align: .9em; margin-left: 2px; }
+  .chart .cap { font-size: 15px; color: var(--ink-soft); max-width: 16em; line-height: 1.45; }
+  .bar { position: relative; height: 40px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+  .bar i { position: absolute; inset: 0 auto 0 0; width: 25.3%; background: var(--blue); }
+  .ticks { position: relative; height: 16px; margin-top: -12px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; color: var(--ink-faint); }
+  .ticks span { position: absolute; top: 0; transform: translateX(-50%); }
+  .ticks span:first-child { transform: none; }
+  .ticks span:last-child { transform: translateX(-100%); }
+  .legend { display: grid; gap: 10px; font-size: 14px; color: var(--ink-soft); }
+  .legend div { display: flex; align-items: center; gap: 10px; }
+  .legend b { width: 14px; height: 14px; border-radius: 3px; flex: none; border: 1px solid var(--line); background: var(--bg); }
+  .legend div:first-child b { background: var(--blue); border-color: var(--blue); }
+  .source { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); border-top: 1px solid var(--line-soft); padding-top: 16px; }
+
+  .head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 48px; max-width: 40em; }
+  .head .label { margin-bottom: -4px; }
+
+  /* why */
+  .why { border-top: 1px solid var(--line); }
+  .why li { display: grid; gap: 8px 48px; padding: 28px 0; border-bottom: 1px solid var(--line-soft); }
+  @media (min-width: 860px) { .why li { grid-template-columns: 200px 1fr; align-items: baseline; padding: 36px 0; } }
+  .why .tag { font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--warm); }
+  .why p { font-family: var(--font-display); font-weight: 300; font-size: clamp(22px, 3.2vw, 32px); line-height: 1.25; letter-spacing: -.02em; max-width: 28em; text-wrap: balance; color: var(--ink); }
+  .why .soft { color: var(--ink-soft); }
+
+  /* steps */
+  .steps { display: grid; gap: 0; border-top: 1px solid var(--line); counter-reset: s; }
+  @media (min-width: 860px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .step { display: flex; flex-direction: column; gap: 12px; padding: 28px 0; border-bottom: 1px solid var(--line-soft); }
+  @media (min-width: 860px) {
+    .step { padding: 32px 28px 8px 0; border-bottom: 0; }
+    .step + .step { padding-left: 28px; border-left: 1px solid var(--line-soft); }
+  }
+  .step .tag { font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; letter-spacing: .12em; color: var(--ink-faint); text-transform: uppercase; }
+  .step .tag::before { counter-increment: s; content: "Step 0" counter(s) " · "; }
+  .step h3 { color: var(--blue); }
+  .step p { font-size: 15px; line-height: 1.65; color: var(--ink-soft); }
+  .closing { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 28px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .closing p.big { font-family: var(--font-display); font-weight: 300; font-size: 22px; line-height: 1.3; letter-spacing: -.01em; max-width: 26em; color: var(--ink); }
+
+  /* video */
+  .video { background: var(--bg); }
+  .video-grid { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 960px) { .video-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; } }
+  .video-copy { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; min-width: 0; }
+  .video-copy .label { margin-bottom: -6px; }
+  .poster {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between;
+    aspect-ratio: 16 / 9; max-width: 100%; padding: 20px 24px; border-radius: var(--r-lg);
+    background: var(--blue-deep); color: var(--on-blue); text-decoration: none; overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .poster::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 31px, var(--poster-rule) 31px 32px); pointer-events: none; }
+  .poster > span { position: relative; z-index: 1; }
+  .poster-top, .poster-bot { font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
+  .poster .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 76px; height: 76px; border-radius: 50%; background: var(--on-blue); display: grid; place-items: center; transition: transform .2s ease; }
+  .poster .play::after { content: ""; margin-left: 5px; border-left: 20px solid var(--blue-deep); border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+  .poster:hover .play { transform: translate(-50%, -50%) scale(1.06); }
+
+  /* team */
+  .people { display: grid; gap: 24px; align-items: start; }
+  @media (min-width: 960px) { .people { grid-template-columns: 1fr 1fr; gap: 32px; } }
+  .person { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; display: flex; flex-direction: column; gap: 16px; background: var(--surface); min-width: 0; }
+  .person .label { margin-bottom: -4px; }
+  .pname { font-family: var(--font-display); font-weight: 300; font-size: clamp(30px, 4vw, 40px); line-height: 1.1; letter-spacing: -.02em; }
+  .person .role { font-size: 17px; color: var(--ink); line-height: 1.5; }
+  .person .bio { font-size: 15px; color: var(--ink-soft); line-height: 1.65; }
+  .stats { margin: 8px 0 0; display: grid; gap: 0 24px; border-top: 1px solid var(--line); }
+  @media (min-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } }
+  .stats div { padding: 16px 0; border-bottom: 1px solid var(--line-soft); min-width: 0; }
+  .stats dt { font-family: var(--font-display); font-weight: 200; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; letter-spacing: -.02em; color: var(--blue); font-variant-numeric: tabular-nums; }
+  .stats dd { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+  .cv { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); }
+  .cv summary { cursor: pointer; list-style: none; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+  .cv summary::-webkit-details-marker { display: none; }
+  .cv summary::marker { content: ""; }
+  .cv summary::after { content: "+"; font-size: 16px; line-height: 1; }
+  .cv[open] summary::after { content: "\2212"; }
+  .cv-body { padding: 4px 18px 8px; border-top: 1px solid var(--line); }
+  .cv .row { display: grid; gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--line-soft); font-size: 15px; line-height: 1.55; color: var(--ink); }
+  .cv .row:last-child { border-bottom: 0; }
+  @media (min-width: 560px) { .cv .row { grid-template-columns: 124px 1fr; } }
+  .cv .when { font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--ink-faint); padding-top: 3px; }
+  .cv .row > div { min-width: 0; }
+  .cv .row p { margin-top: 4px; color: var(--ink-soft); font-size: 14.5px; }
+  .cv .row ul { margin-top: 8px; display: grid; gap: 6px; }
+  .cv .row li { display: grid; grid-template-columns: 12px 1fr; gap: 8px; color: var(--ink-soft); font-size: 14.5px; }
+  .cv .row li::before { content: ""; width: 6px; height: 1px; background: var(--blue); margin-top: .8em; }
+  .plink { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--blue); text-decoration: none; border-bottom: 1px solid var(--line); align-self: flex-start; }
+  .plink:hover { border-bottom-color: var(--blue); }
+  .fnote { margin-top: 24px; }
+
+  /* fit */
+  .fit { display: grid; gap: 24px; }
+  @media (min-width: 860px) { .fit { grid-template-columns: 1fr 1fr; gap: 32px; } }
+  .col { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .col.yes { background: var(--surface); }
+  .col.no { background: var(--bg); }
+  .col h3 { margin-bottom: 8px; }
+  .col li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line-soft); font-size: 15.5px; line-height: 1.55; color: var(--ink); }
+  .col li svg { width: 18px; height: 18px; margin-top: 3px; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .col.yes svg { stroke: var(--blue); }
+  .col.no svg { stroke: var(--ink-faint); }
+  .fit-foot { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .fit-foot p { font-size: 17px; color: var(--ink-soft); }
+
+  /* solid band */
+  .solid { background: var(--blue-deep); color: var(--on-blue); border-top: 0; }
+  .solid h2 { font-weight: 200; font-size: clamp(30px, 5vw, 44px); color: var(--on-blue); }
+  .solid .lede { color: var(--on-blue); opacity: .82; margin-top: 16px; }
+  .solid .wa { margin-top: 20px; font-family: var(--font-mono); font-size: 13px; letter-spacing: .04em; color: var(--on-blue); }
+  .solid .wa a { color: var(--on-blue); }
+  .solid-grid { display: grid; gap: 48px; }
+  @media (min-width: 960px) { .solid-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 80px; align-items: start; } }
+  .solid .btn { background: var(--on-blue); color: var(--blue-deep); border-color: var(--on-blue); }
+  .solid .btn:hover { background: transparent; color: var(--on-blue); border-color: var(--on-blue); }
+  .solid :focus-visible { outline-color: var(--on-blue); }
+  .solid .glow { background: var(--solid-glow); right: auto; left: -180px; top: auto; bottom: -260px; }
+  .form { display: grid; gap: 20px; }
+  @media (min-width: 560px) { .form { grid-template-columns: 1fr 1fr; } .form .full { grid-column: 1 / -1; } }
+  .fld { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .fld label { font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; opacity: .85; color: var(--on-blue); }
+  .fld input, .fld textarea {
+    font: inherit; font-size: 16px; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 16px; width: 100%; margin: 0; box-shadow: none;
+  }
+  .fld textarea { min-height: 96px; resize: vertical; }
+  .fld input::placeholder, .fld textarea::placeholder { color: var(--ink-faint); }
+  .fld input:focus-visible, .fld textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .solid .fld input:focus-visible, .solid .fld textarea:focus-visible { outline-color: var(--on-blue); }
+  .form-note { font-size: 14px; line-height: 1.5; min-height: 1.5em; opacity: .9; color: var(--on-blue); }
+
+  /* footer */
+  footer { border-top: 1px solid var(--line); background: var(--surface-2); padding-block: 40px; }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  footer .small { color: var(--ink-soft); }
+  .theme { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
+  .theme button {
+    font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+    background: transparent; color: var(--ink-soft); border: 0; border-radius: 0; padding: 10px 14px; cursor: pointer; margin: 0;
+  }
+  .theme button + button { border-left: 1px solid var(--line); }
+  .theme button[aria-pressed="true"] { background: var(--blue-tint); color: var(--blue); }
+
+  @media (prefers-reduced-motion: reduce) { .btn, .poster .play { transition: none; } }
+}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div id="bel">
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#bel-top" aria-label="Brazil Entry Lab, home">
+      <svg viewBox="0 0 80 64" role="img" aria-hidden="true">
+        <path class="mk-b" d="M4 24V6H76V58H4V40" stroke-width="4"/>
+        <path class="mk-b" d="M13 32L40 11L67 32L40 53Z" stroke-width="2"/>
+        <circle class="mk-w" cx="13" cy="32" r="6"/>
+        <g class="mk-b" stroke-width="2"><path d="M26.5 26V38M26.5 26H30.2C32 26 33 27 33 29C33 31 32 32 30.2 32H26.5M30.2 32C32.2 32 33.5 33 33.5 35C33.5 37 32.2 38 30.2 38H26.5"/><path d="M44 26H38V38H44M38 32H43.2"/><path d="M48.5 26V38H54.5"/></g>
+      </svg>
+      <span>Brazil Entry Lab</span>
+    </a>
+    <ul>
+      <li><a href="#bel-why">Why it works</a></li>
+      <li><a href="#bel-how">How it works</a></li>
+      <li><a href="#bel-team">Team</a></li>
+      <li><a href="#bel-fit">Who it is for</a></li>
+    </ul>
+    <a class="btn btn-sm" href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20talk%20to%20a%20Specialist%20about%20selling%20in%20Brazil." target="_blank" rel="noopener">Talk to a Specialist</a>
+  </div>
+</header>
+
+<main id="bel-top">
+  <!-- 1. Above the fold -->
+  <section class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="label">From lead generation to purchase order</span>
+        <h1>Brazil buys over 25% of its imports from China. Take your share.</h1>
+        <p class="sub">Have a dedicated marketing and sales team in Brazil to turn that demand into orders for your products.</p>
+        <ul class="points">
+          <li>China is Brazil's largest import source</li>
+          <li>A dedicated team of up to 10 people selling for you</li>
+          <li>Qualified importers only: real demand, urgency and budget</li>
+          <li>A 90-day test with clear numbers on cost and sales cycle</li>
+          <li>A team that sells in Portuguese</li>
+          <li>Support in Brazil's time zone</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn" href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20talk%20to%20a%20Specialist%20about%20selling%20in%20Brazil." target="_blank" rel="noopener">Talk to a Specialist
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <p class="small">See where your products fit in the Brazilian market.</p>
+        </div>
+      </div>
+
+      <figure class="chart" aria-label="China supplied 25.3% of Brazil's imports in 2025">
+        <span class="label">Share of Brazil's imports, 2025</span>
+        <div class="big">
+          <span class="num">25.3<sup>%</sup></span>
+          <span class="cap">of everything Brazil imported came from China.</span>
+        </div>
+        <div>
+          <div class="bar" role="img" aria-label="Bar from 0 to 100 percent, filled to 25.3 percent"><i></i></div>
+          <div class="ticks" aria-hidden="true"><span style="left:0">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100%</span></div>
+        </div>
+        <div class="legend">
+          <div><b></b> China · 25.3%</div>
+          <div><b></b> All other sources · 74.7%</div>
+        </div>
+        <figcaption class="source">Source: CEBC</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 1b. Why it works -->
+  <section id="bel-why">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Why it works</span>
+        <h2>Your contact reaches the importers. Not the other way around.</h2>
+      </div>
+      <ul class="why">
+        <li>
+          <span class="tag">Outbound</span>
+          <p>Do not wait for importers to find your contact on Alibaba. Make your contact reach the importers.</p>
+        </li>
+        <li>
+          <span class="tag">Language</span>
+          <p>Brazilian importers do not speak English. Have a team selling in Portuguese for you.</p>
+        </li>
+        <li>
+          <span class="tag">Leads</span>
+          <p>Do not worry about leads. We generate them for you. <span class="soft">Find the right importer profile for your business.</span></p>
+        </li>
+        <li>
+          <span class="tag">Time zone</span>
+          <p>Support in the same time zone as Brazil.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. How it works -->
+  <section id="bel-how">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">How it works</span>
+        <h2>From lead generation to purchase order.</h2>
+        <p class="lede">A clear path from first conversation to a sales operation you can measure.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="tag">Discovery</span>
+          <h3>We start by understanding your business.</h3>
+          <p>A conversation about your products, your goals and your current export results. We define together who your ideal Brazilian buyer is.</p>
+        </li>
+        <li class="step">
+          <span class="tag">Build</span>
+          <h3>We set up your Brazil sales engine.</h3>
+          <p>Your local marketing and sales team, your sales process in Portuguese, and the tools to track every conversation.</p>
+        </li>
+        <li class="step">
+          <span class="tag">Test</span>
+          <h3>We run a 90-day test in the market.</h3>
+          <p>Small experiments reveal which channel brings real buyers. You see every test, every learning and every decision.</p>
+        </li>
+        <li class="step">
+          <span class="tag">Decide</span>
+          <h3>You scale with numbers, not guesses.</h3>
+          <p>At day 90 we review cost per lead, sales cycle and average order value. Together we decide the next move.</p>
+        </li>
+      </ol>
+      <div class="closing">
+        <div>
+          <p class="big">We find the ideal importer, generate the opportunity and close the sales order for you.</p>
+          <p class="small" style="margin-top:12px">We start small and prove it with sales. You only scale if the numbers say so.</p>
+        </div>
+        <a class="btn" href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20talk%20to%20a%20Specialist%20about%20selling%20in%20Brazil." target="_blank" rel="noopener">Talk to a Specialist</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2b. Video -->
+  <section class="video" id="bel-video">
+    <div class="wrap video-grid">
+      <div class="video-copy">
+        <span class="label">Interview</span>
+        <h2>Hear Icaro Moro talk about importing into Brazil.</h2>
+        <p class="lede">An interview about the Brazilian import market and what it takes to sell there.</p>
+        <div><a class="btn" href="https://www.youtube.com/watch?v=kUS2RjGar-c&amp;t=205s" target="_blank" rel="noopener">Watch on YouTube
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+      </div>
+      <a class="poster" href="https://www.youtube.com/watch?v=kUS2RjGar-c&amp;t=205s" target="_blank" rel="noopener" aria-label="Watch the interview with Icaro Moro on YouTube">
+        <span class="poster-top">Icaro Moro · Interview</span>
+        <span class="play" aria-hidden="true"></span>
+        <span class="poster-bot">Opens on YouTube at 03:25</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2c. Team -->
+  <section id="bel-team">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">The team</span>
+        <h2>The people who build and run your Brazil sales operation.</h2>
+        <p class="lede">Sales and growth professionals with years of B2B experience in Brazil, selling in Portuguese, English and Spanish.</p>
+      </div>
+      <div class="people">
+
+        <article class="person">
+          <span class="label">Hunting and complex sales</span>
+          <h3 class="pname">Icaro Moro</h3>
+          <p class="role">12 years in B2B sales, from sales assistant to national manager.</p>
+          <p class="bio">Opens operations from zero, validates the process by selling, then scales with a team and channels. At Axton Global he validated the Brazil operation, built the team and kept the largest accounts and key partners. The product: import credit insured by Sinosure for Brazilian importers, on the Brazil–China corridor.</p>
+          <dl class="stats">
+            <div><dt>Tens of millions of USD</dt><dd>in approved credit for Brazilian importers*</dd></div>
+            <div><dt>US$ 10k+</dt><dd>average ticket*</dd></div>
+            <div><dt>45 days</dt><dd>sales cycle in Brazil, against 60 abroad (25% shorter)*</dd></div>
+            <div><dt>10+</dt><dd>channel partners, source of the main opportunities*</dd></div>
+          </dl>
+          <details class="cv">
+            <summary>Read the full CV</summary>
+            <div class="cv-body">
+              <div class="row"><span class="when">Aug 2026 – now</span><div><b>IcaroMoro.com</b> · Independent B2B Sales Consultant<p>Sales diagnostics, sales process and commercial operation from scratch for partners and founders, including international companies opening in Brazil.</p></div></div>
+              <div class="row"><span class="when">Apr 2025 – Jul 2026</span><div><b>Axton Global</b> · Brazil Sales Lead
+                <ul>
+                  <li>Joined as a salesperson, made the first sale in week four and sold every month after.</li>
+                  <li>Validated the Brazil operation and documented the sales process from what worked one to one with clients.</li>
+                  <li>Hired and trained the sales team, selling in parallel to keep the operation running.</li>
+                  <li>Stayed as sales lead, responsible for the largest accounts and key partners.</li>
+                  <li>Built the partner channel (10+), responsible for the largest contracts closed in Brazil*.</li>
+                  <li>Ran consultative, complex sales with financial decision makers and owners of importing companies.</li>
+                  <li>Brand spokesperson in Brazil: webinars, interviews, talks and trips to build partnerships in several states.</li>
+                  <li>Left the team and processes running without his direct involvement in sales.</li>
+                </ul></div></div>
+              <div class="row"><span class="when">Oct 2024 – Feb 2025</span><div><b>JackLeckerman</b> · Sales Consultant<p>Sponsorships and seats for premium biotech and pharma events in Latin America. Sales to Mexico, Colombia and Brazil, in Spanish and Portuguese.</p></div></div>
+              <div class="row"><span class="when">2018 – Apr 2024</span><div><b>B2B content marketing</b> · career transition<p>Content strategy and lead generation in support of sales, at Bitso, ID\TBWA and Plural Sales.</p></div></div>
+              <div class="row"><span class="when">Sep 2017 – Aug 2018</span><div><b>Rock Content</b> · Senior Sales Consultant<p>Complex sales (SPIN Selling, MEDDIC) to higher education institutions. 131% of target in the first quarter and target hit every quarter of 2018. Promoted to senior after 4 months. Largest contract R$ 120k a year, 0% churn in the last year.</p></div></div>
+              <div class="row"><span class="when">Aug 2016 – Aug 2017</span><div><b>Climatempo</b> · Account Executive<p>Weather consultancy for retail, energy and agribusiness, across the full sales cycle. Went from 72% of target in one quarter to 150% in the next.</p></div></div>
+              <div class="row"><span class="when">Jan 2014 – Jun 2016</span><div><b>Simple Pack (CRM)</b> · Account Executive and Salesperson<p>Grew the client portfolio by over 100% in 6 months, with 22.5% growth in revenue.</p></div></div>
+              <div class="row"><span class="when">Jan 2013 – Jan 2014</span><div><b>Sales Assistant</b><p>Prospecting and meeting scheduling support, with a 10% increase in qualified leads handed to sales.</p></div></div>
+              <div class="row"><span class="when">Skills</span><div><p>Hunting and active prospecting · consultative and complex sales (SPIN, MEDDIC, GPCT) · channel partnerships · building a sales process · managing and training sellers · negotiation with decision makers · credit and foreign trade.</p></div></div>
+              <div class="row"><span class="when">Education</span><div><p>MBA in Business Innovation, FIAP (2017–2018) · Commercial Management degree, Universidade Municipal de São Caetano do Sul (2013–2015) · Empretec, Sebrae (2015).</p></div></div>
+              <div class="row"><span class="when">Languages</span><div><p>Portuguese (native) · English (fluent) · Spanish (fluent)</p></div></div>
+            </div>
+          </details>
+          <a class="plink" href="https://www.linkedin.com/in/icaromoro" target="_blank" rel="noopener">linkedin.com/in/icaromoro</a>
+        </article>
+
+        <article class="person">
+          <span class="label">Growth and consultative sales</span>
+          <h3 class="pname">Adam Araujo</h3>
+          <p class="role">7+ years in sales and growth, from prospecting to leading teams.</p>
+          <p class="bio">Strategist who turns copy and funnels into revenue. Has sold high-ticket products, led five teams and taught copywriting to more than 70 people. Based in Belo Horizonte, Brazil.</p>
+          <dl class="stats">
+            <div><dt>R$ 20k</dt><dd>average ticket in high-ticket consultative sales</dd></div>
+            <div><dt>4 of 4</dt><dd>monthly goals hit in the first four months at ROI Ventures</dd></div>
+            <div><dt>5 teams</dt><dd>led, with a culture of testing to raise conversion</dd></div>
+            <div><dt>70+ people</dt><dd>trained in copywriting</dd></div>
+          </dl>
+          <details class="cv">
+            <summary>Read the full CV</summary>
+            <div class="cv-body">
+              <div class="row"><span class="when">May 2026 – Sep 2026</span><div><b>ROI Ventures</b> · Senior Account Executive<p>Consultative sales of high-ticket info products, with an average ticket of R$ 20k and the goal hit in all 4 months. Copy for the partners' Stories generated over R$ 100k. Supported the development of the sales and SDR teams.</p></div></div>
+              <div class="row"><span class="when">Apr 2019 – now</span><div><b>AA Estratégias Digitais</b> · CEO and Growth Strategist<p>Helps small and medium businesses grow revenue: value proposition, target audience, conversion funnels, copywriting, paid traffic, email marketing and channel integration, always focused on ROI.</p></div></div>
+              <div class="row"><span class="when">Feb 2021 – Sep 2021</span><div><b>Plusdin</b> (Etus Mídia Group) · Business Development Lead
+                <ul>
+                  <li>Digital accounts manager and leader of the Content, Retention, SEO, BI and Paid Traffic teams.</li>
+                  <li>R$ 500k a month in revenue from copy in the blog's push notifications.</li>
+                  <li>Copy and content tests to lift conversion, lower CAC and raise customer LTV.</li>
+                  <li>A monthly copywriting training for every employee.</li>
+                </ul></div></div>
+              <div class="row"><span class="when">Sep 2018 – Apr 2019</span><div><b>Samba Tech</b> · Commercial Analyst<p>Inbound and outbound prospecting and consultative sales of streaming platforms and apps to mid-size and large companies, using GPCT. Trained the sales team.</p></div></div>
+              <div class="row"><span class="when">Oct 2017 – Dec 2017</span><div><b>Rock Content</b> · Senior Inside Sales Representative<p>Consultative sales of content marketing strategy to small and medium businesses, with GPCT and SPIN Selling, also working as an SDR.</p></div></div>
+              <div class="row"><span class="when">Skills</span><div><p>Copywriting · conversion funnels · consultative and high-ticket sales · inbound and outbound prospecting · SPIN Selling · GPCT · paid traffic · email marketing · SEO · content strategy · CAC and LTV · OKRs · Google Analytics · team leadership.</p></div></div>
+              <div class="row"><span class="when">Languages</span><div><p>Portuguese (native) · English and Spanish (intermediate)</p></div></div>
+            </div>
+          </details>
+          <a class="plink" href="https://www.linkedin.com/in/adam-araujo-" target="_blank" rel="noopener">linkedin.com/in/adam-araujo-</a>
+        </article>
+      </div>
+      <p class="small fnote">* Real figures cannot be disclosed under a confidentiality agreement (NDA) with Axton Global.</p>
+    </div>
+  </section>
+
+  <!-- 3. Who it is for -->
+  <section id="bel-fit">
+    <div class="wrap">
+      <div class="head">
+        <span class="label">Who this is for</span>
+        <h2>We work with a focused group of suppliers. This helps us do it well.</h2>
+      </div>
+      <div class="fit">
+        <div class="col yes">
+          <h3>Is a fit if you…</h3>
+          <ul>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg>Are a Chinese trade company or manufacturer exporting, or ready to export, to Brazil</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg>Have a product already selling in other markets</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg>Want a local team in Brazil without building one from scratch</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg>Are ready to run a structured test and decide with data</li>
+          </ul>
+        </div>
+        <div class="col no">
+          <h3>Is not a fit if you…</h3>
+          <ul>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>Sell software or tech services (SaaS or consulting)</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>Want lists of companies to acquire in Brazil</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>Expect results without a local sales process behind them</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fit-foot">
+        <p>Not sure which side you are on? Tell us what you sell.</p>
+        <a class="btn" href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20talk%20to%20a%20Specialist%20about%20selling%20in%20Brazil." target="_blank" rel="noopener">Talk to a Specialist</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Contact: solid band -->
+  <section class="solid" id="bel-contact">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap solid-grid">
+      <div>
+        <span class="label">Talk to a Specialist</span>
+        <h2>See where your products fit in the Brazilian market.</h2>
+        <p class="lede">Tell us what you sell. We will tell you if it is a fit, and what a 90-day test would look like for your products.</p>
+        <p class="wa">WhatsApp: <a href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20talk%20to%20a%20Specialist%20about%20selling%20in%20Brazil." target="_blank" rel="noopener">+55 31 99562-3957</a></p>
+      </div>
+      <form class="form" id="bel-lead" novalidate>
+        <div class="fld"><label for="bel-f-name">Your name</label><input id="bel-f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="fld"><label for="bel-f-company">Company</label><input id="bel-f-company" name="company" type="text" autocomplete="organization" required></div>
+        <div class="fld full"><label for="bel-f-email">Work email</label><input id="bel-f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="fld full"><label for="bel-f-sell">What do you sell?</label><textarea id="bel-f-sell" name="sell" placeholder="Products, categories, where you sell today"></textarea></div>
+        <div class="full"><button class="btn" type="submit">Talk to a Specialist</button></div>
+        <p class="form-note full" id="bel-note" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#bel-top" aria-label="Brazil Entry Lab, top">
+        <svg viewBox="0 0 80 64" aria-hidden="true">
+          <path class="mk-b" d="M4 24V6H76V58H4V40" stroke-width="4"/>
+          <path class="mk-b" d="M13 32L40 11L67 32L40 53Z" stroke-width="2"/>
+          <circle class="mk-w" cx="13" cy="32" r="6"/>
+          <g class="mk-b" stroke-width="2"><path d="M26.5 26V38M26.5 26H30.2C32 26 33 27 33 29C33 31 32 32 30.2 32H26.5M30.2 32C32.2 32 33.5 33 33.5 35C33.5 37 32.2 38 30.2 38H26.5"/><path d="M44 26H38V38H44M38 32H43.2"/><path d="M48.5 26V38H54.5"/></g>
+        </svg>
+        <span>Brazil Entry Lab</span>
+      </a>
+      <p class="small" style="margin-top:8px">Market entry · Brazil</p>
+    </div>
+    <div class="theme" role="group" aria-label="Color theme">
+      <button type="button" data-t="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-t="light" aria-pressed="false">Light</button>
+      <button type="button" data-t="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('bel');
+  if (!root) return;
+  var btns = root.querySelectorAll('.theme button');
+  function apply(t) {
+    var on = (t === 'light' || t === 'dark');
+    if (on) root.setAttribute('data-theme', t); else root.removeAttribute('data-theme');
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === (on ? t : 'auto'))); });
+  }
+  var saved = 'auto';
+  try { saved = localStorage.getItem('bel-theme') || 'auto'; } catch (e) {}
+  apply(saved);
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-t');
+      apply(t);
+      try { localStorage.setItem('bel-theme', t); } catch (e) {}
+    });
+  });
+
+  /* Formulário: valida e abre o WhatsApp do Icaro com a mensagem preenchida */
+  var WA = '5531995623957';
+  var form = document.getElementById('bel-lead'), note = document.getElementById('bel-note');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ids = ['bel-f-name', 'bel-f-company', 'bel-f-email'];
+    var bad = ids.filter(function (id) {
+      var el = document.getElementById(id);
+      return !el.value.trim() || (id === 'bel-f-email' && !/^\S+@\S+\.\S+$/.test(el.value));
+    });
+    if (bad.length) {
+      note.textContent = 'Please fill in your name, company and a valid work email.';
+      document.getElementById(bad[0]).focus();
+      return;
+    }
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var msg = 'Hello, I would like to talk to a Specialist about selling in Brazil.\n' +
+      'Name: ' + v('bel-f-name') + '\n' +
+      'Company: ' + v('bel-f-company') + '\n' +
+      'Email: ' + v('bel-f-email') + '\n' +
+      'What we sell: ' + (v('bel-f-sell') || '-');
+    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    note.textContent = 'Opening WhatsApp with your message.';
+    var w = window.open(url, '_blank', 'noopener');
+    if (!w) { window.location.href = url; }
+  });
+})();
+</script>
+</body>
+</html>
