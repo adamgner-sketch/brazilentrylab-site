@@ -189,47 +189,49 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   .rule p { font-family: var(--font-display); font-weight: 300; font-size: clamp(22px, 3vw, 28px); line-height: 1.3; letter-spacing: -.02em; color: var(--blue); max-width: 30em; }
   .rule p span { display: block; margin-top: 10px; font-family: var(--font-body); font-size: 15.5px; line-height: 1.6; letter-spacing: 0; color: var(--ink-soft); }
 
-  /* diagrama das 7 frentes */
-  .route { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 24px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 48px); }
+
+  /* diagrama das 7 frentes: cronograma por etapa */
+  .tl { display: grid; gap: 12px; }
+  .tl-head { display: none; }
+  .route { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .route::before { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; height: 1px; background: var(--blue); }
-  .route li { position: relative; padding-top: 24px; padding-right: 8px; font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+  .route li { position: relative; padding-top: 22px; padding-right: 8px; font-family: var(--font-mono); font-weight: 500; font-size: 10px; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
   .route li::before { content: ""; position: absolute; left: 0; top: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--surface); border: 1px solid var(--blue); }
   .route li:first-child::before { background: var(--warm); border-color: var(--warm); }
   .route li:last-child::before { background: var(--blue); }
-  .route li b { display: block; margin-top: 4px; font-weight: 500; color: var(--ink); }
-  .map { display: grid; gap: 16px; }
-  @media (min-width: 960px) {
-    .map { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .map .f1 { grid-column: 1; grid-row: 1 / span 2; }
-    .map .f2 { grid-column: 2; grid-row: 1; }
-    .map .f3 { grid-column: 3 / span 2; grid-row: 1; }
-    .map .f4 { grid-column: 2 / span 3; grid-row: 2; }
-    .map .across { grid-column: 1 / -1; grid-row: 3; }
-    .map .f5 { grid-column: 1 / -1; grid-row: 4; }
-    .map .f6 { grid-column: 1 / -1; grid-row: 5; }
-    .map .f7 { grid-column: 1 / -1; grid-row: 6; }
-  }
-  .fr { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .fr .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .route li b { display: block; margin-top: 4px; font-weight: 500; color: var(--ink); letter-spacing: .06em; }
+  .fr { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 24px; display: grid; gap: 14px; min-width: 0; }
+  .fr.base { border-color: var(--blue); }
+  .fr-id { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: start; }
   .fr .n { font-family: var(--font-display); font-weight: 200; font-size: 34px; line-height: 1; letter-spacing: -.02em; color: var(--blue); font-variant-numeric: tabular-nums; }
-  .fr .where { font-family: var(--font-mono); font-weight: 500; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--warm); }
   .fr h3 { font-size: 19px; }
-  .fr ul { display: grid; gap: 6px; margin-top: 4px; }
+  .fr .who { margin-top: 4px; font-size: 14px; color: var(--ink-soft); }
+  .fr .who a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .fr .who a:hover { color: var(--blue); text-decoration-color: currentColor; }
+  .bar { position: relative; height: 8px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--line-soft) 0 calc(100% / 6 - 3px), transparent calc(100% / 6 - 3px) calc(100% / 6)); }
+  .bar i { position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 100% / 6); width: calc((var(--b) - var(--a) + 1) * 100% / 6 - 3px); border-radius: 4px; background: var(--blue); }
+  .fr.base .bar i { background: var(--warm); }
+  .fr .where { margin-top: 8px; font-family: var(--font-mono); font-weight: 500; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--warm); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .fr ul { display: grid; gap: 6px; margin-top: 12px; }
   .fr li { display: grid; grid-template-columns: 12px 1fr; gap: 8px; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
   .fr li::before { content: ""; width: 6px; height: 1px; background: var(--blue); margin-top: .8em; }
-  .fr.base { border-color: var(--blue); }
-  .across { display: none; }
-  @media (min-width: 960px) { .across { display: flex; align-items: center; gap: 16px; margin-top: 16px; } }
-  .across::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   @media (min-width: 960px) {
-    .fr.band { display: grid; grid-template-columns: 56px minmax(0, 260px) 1fr; gap: 8px 28px; align-items: start; background: var(--bg); }
-    .fr.band .top { display: contents; }
-    .fr.band .n { grid-column: 1; grid-row: 1 / span 2; }
-    .fr.band .where { display: none; }
-    .fr.band h3 { grid-column: 2; grid-row: 1; }
-    .fr.band ul { grid-column: 3; grid-row: 1 / span 2; margin-top: 0; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+    .tl-head, .fr.row { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; align-items: start; }
+    .tl-head { padding: 0 25px 8px; }
+    .tl-head .label { padding-top: 22px; }
+    .fr .where { display: none; }
+    .fr ul { grid-template-columns: 1fr 1fr; column-gap: 28px; }
   }
   .map-note { margin-top: 28px; }
+  .partners { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; gap: 16px; }
+  .partners ul { display: grid; gap: 12px; }
+  @media (min-width: 560px) { .partners ul { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+  .partners li { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; background: var(--surface); display: grid; gap: 2px; }
+  .partners li a { font-family: var(--font-display); font-weight: 500; font-size: 16px; color: var(--ink); text-decoration: none; }
+  .partners li a:hover { color: var(--blue); }
+  .partners li span { font-family: var(--font-mono); font-weight: 500; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
 
   /* produtos fora e para quem é */
   .excl { margin-top: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 28px; display: grid; gap: 20px; }
@@ -416,7 +418,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     <div class="wrap">
       <span class="label">Brazil Entry Lab</span>
       <h1>Terms of Use</h1>
-      <p class="upd">Last updated: November 27, 2026</p>
+      <p class="upd">Last updated: November 30, 2026</p>
       <p class="intro">These terms apply to the use of brazilentrylab.com and importadores.brazilentrylab.com, run by Brazil Entry Lab (“BEL”, “we”). By using the sites, you agree to these terms and to our <a href="https://brazilentrylab.com/privacy/">Privacy Policy</a>.</p>
 <h2>1. What these sites are</h2>
 <p>The sites present BEL’s services for companies that buy from China or sell to Brazil: sourcing and cost reduction, full or shared containers, logistics to the port, cargo insurance, legal and documentation support, direct or trading-company imports, and financing.</p>

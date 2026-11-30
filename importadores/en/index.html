@@ -187,47 +187,49 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   .rule p { font-family: var(--font-display); font-weight: 300; font-size: clamp(22px, 3vw, 28px); line-height: 1.3; letter-spacing: -.02em; color: var(--blue); max-width: 30em; }
   .rule p span { display: block; margin-top: 10px; font-family: var(--font-body); font-size: 15.5px; line-height: 1.6; letter-spacing: 0; color: var(--ink-soft); }
 
-  /* diagrama das 7 frentes */
-  .route { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 24px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 48px); }
+
+  /* diagrama das 7 frentes: cronograma por etapa */
+  .tl { display: grid; gap: 12px; }
+  .tl-head { display: none; }
+  .route { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .route::before { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; height: 1px; background: var(--blue); }
-  .route li { position: relative; padding-top: 24px; padding-right: 8px; font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+  .route li { position: relative; padding-top: 22px; padding-right: 8px; font-family: var(--font-mono); font-weight: 500; font-size: 10px; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
   .route li::before { content: ""; position: absolute; left: 0; top: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--surface); border: 1px solid var(--blue); }
   .route li:first-child::before { background: var(--warm); border-color: var(--warm); }
   .route li:last-child::before { background: var(--blue); }
-  .route li b { display: block; margin-top: 4px; font-weight: 500; color: var(--ink); }
-  .map { display: grid; gap: 16px; }
-  @media (min-width: 960px) {
-    .map { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .map .f1 { grid-column: 1; grid-row: 1 / span 2; }
-    .map .f2 { grid-column: 2; grid-row: 1; }
-    .map .f3 { grid-column: 3 / span 2; grid-row: 1; }
-    .map .f4 { grid-column: 2 / span 3; grid-row: 2; }
-    .map .across { grid-column: 1 / -1; grid-row: 3; }
-    .map .f5 { grid-column: 1 / -1; grid-row: 4; }
-    .map .f6 { grid-column: 1 / -1; grid-row: 5; }
-    .map .f7 { grid-column: 1 / -1; grid-row: 6; }
-  }
-  .fr { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .fr .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .route li b { display: block; margin-top: 4px; font-weight: 500; color: var(--ink); letter-spacing: .06em; }
+  .fr { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 24px; display: grid; gap: 14px; min-width: 0; }
+  .fr.base { border-color: var(--blue); }
+  .fr-id { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: start; }
   .fr .n { font-family: var(--font-display); font-weight: 200; font-size: 34px; line-height: 1; letter-spacing: -.02em; color: var(--blue); font-variant-numeric: tabular-nums; }
-  .fr .where { font-family: var(--font-mono); font-weight: 500; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--warm); }
   .fr h3 { font-size: 19px; }
-  .fr ul { display: grid; gap: 6px; margin-top: 4px; }
+  .fr .who { margin-top: 4px; font-size: 14px; color: var(--ink-soft); }
+  .fr .who a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .fr .who a:hover { color: var(--blue); text-decoration-color: currentColor; }
+  .bar { position: relative; height: 8px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--line-soft) 0 calc(100% / 6 - 3px), transparent calc(100% / 6 - 3px) calc(100% / 6)); }
+  .bar i { position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 100% / 6); width: calc((var(--b) - var(--a) + 1) * 100% / 6 - 3px); border-radius: 4px; background: var(--blue); }
+  .fr.base .bar i { background: var(--warm); }
+  .fr .where { margin-top: 8px; font-family: var(--font-mono); font-weight: 500; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--warm); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .fr ul { display: grid; gap: 6px; margin-top: 12px; }
   .fr li { display: grid; grid-template-columns: 12px 1fr; gap: 8px; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
   .fr li::before { content: ""; width: 6px; height: 1px; background: var(--blue); margin-top: .8em; }
-  .fr.base { border-color: var(--blue); }
-  .across { display: none; }
-  @media (min-width: 960px) { .across { display: flex; align-items: center; gap: 16px; margin-top: 16px; } }
-  .across::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   @media (min-width: 960px) {
-    .fr.band { display: grid; grid-template-columns: 56px minmax(0, 260px) 1fr; gap: 8px 28px; align-items: start; background: var(--bg); }
-    .fr.band .top { display: contents; }
-    .fr.band .n { grid-column: 1; grid-row: 1 / span 2; }
-    .fr.band .where { display: none; }
-    .fr.band h3 { grid-column: 2; grid-row: 1; }
-    .fr.band ul { grid-column: 3; grid-row: 1 / span 2; margin-top: 0; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+    .tl-head, .fr.row { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; align-items: start; }
+    .tl-head { padding: 0 25px 8px; }
+    .tl-head .label { padding-top: 22px; }
+    .fr .where { display: none; }
+    .fr ul { grid-template-columns: 1fr 1fr; column-gap: 28px; }
   }
   .map-note { margin-top: 28px; }
+  .partners { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; gap: 16px; }
+  .partners ul { display: grid; gap: 12px; }
+  @media (min-width: 560px) { .partners ul { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+  .partners li { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; background: var(--surface); display: grid; gap: 2px; }
+  .partners li a { font-family: var(--font-display); font-weight: 500; font-size: 16px; color: var(--ink); text-decoration: none; }
+  .partners li a:hover { color: var(--blue); }
+  .partners li span { font-family: var(--font-mono); font-weight: 500; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
 
   /* produtos fora e para quem é */
   .excl { margin-top: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 28px; display: grid; gap: 20px; }
@@ -387,7 +389,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     </svg>
       <span>Brazil Entry Lab</span>
     </a>
-    <ul><li><a href="#bel-como">How it works</a></li><li><a href="#bel-frentes">The 7 fronts</a></li><li><a href="#bel-publico">Who it is for</a></li><li><a href="#bel-marca">Your brand</a></li><li><a href="#bel-equipe">Team</a></li></ul>
+    <ul><li><a href="#bel-como">How it works</a></li><li><a href="#bel-frentes">The 7 fronts</a></li><li><a href="#bel-publico">Who it is for</a></li><li><a href="#bel-equipe">Team</a></li></ul>
     <a class="btn btn-sm" href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20request%20the%20free%20product%20research%20in%20China." target="_blank" rel="noopener">Free research</a>
   </div>
 </header>
@@ -398,10 +400,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="label">Your international trade agent</span>
-        <h1>No matter what you buy, we find your product cheaper in China.</h1>
-        <p class="sub">A solutions hub for companies doing business with China. From product research to arrival at the port in Brazil, BEL handles your import across 7 fronts:</p>
-        <ul class="points"><li>Sourcing and cost reduction</li><li>Full or shared container</li><li>Logistics up to the port</li><li>Cargo insurance</li><li>Legal and documentation support</li><li>Direct import or via a trading company</li><li>Financing</li></ul>
+        <span class="label">Brazil Entry Lab</span>
+        <h1>Your international trade agent. A service hub for companies doing business with China.</h1>
+        <p class="sub">We find your product cheaper in China and handle the import, from product search to delivery at your door, across 7 fronts:</p>
+        <ul class="points"><li>Sourcing in China</li><li>Logistics operation</li><li>Legal support</li><li>Cargo insurance</li><li>Financing</li><li>Sinosure and payment terms</li><li>Foreign exchange desk</li></ul>
         <div class="cta-row">
           <a class="btn" href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20request%20the%20free%20product%20research%20in%20China." target="_blank" rel="noopener">Get my free research <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           <p class="small">Free product and price research in China.</p>
@@ -422,14 +424,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
       <div class="head">
         <span class="label">The cost of importing</span>
         <h2>Importing from China is easier than you think.</h2>
-        <p class="lede">You tell us what you buy and what you pay today. BEL handles the rest, from China to the port in Brazil.</p>
+        <p class="lede">You tell us what you buy and what you pay today. BEL handles the rest, from China to your door.</p>
       </div>
       <ul class="why"><li><span class="tag">The price</span><p>Whether or not you already have a supplier in China, we find your product cheaper.</p></li><li><span class="tag">The process</span><p>Paperwork, freight, insurance and financing, each handled a different way. <span class="soft">When nobody coordinates the route, delays and mistakes show up at the port.</span></p></li><li><span class="tag">Supplier risk</span><p>End-to-end support and a contact in Brazil to help you from the order to receiving the cargo.</p></li></ul>
       <div class="closing">
         <div>
           <span class="label">What BEL does</span>
-          <p class="big" style="margin-top:8px">We find the right supplier at the right price, and handle your import across 7 fronts.</p>
-          <p class="small" style="margin-top:12px">Sourcing and cost reduction, full or shared container, logistics, cargo insurance, legal and documentation support, direct import or via a trading company, and financing. If we cannot beat the price you pay today, we make no offer.</p>
+          <p class="big" style="margin-top:8px">We find the right solution for your import: the supplier, the lawyer, the logistics operator, the way to import, the financing or the insurance.</p>
+          <p class="small" style="margin-top:12px">Sourcing in China, logistics operation, legal support, cargo insurance, financing, Sinosure and payment terms, and a foreign exchange desk. If we cannot beat the price you pay today, we make no offer.</p>
         </div>
         <a class="btn" href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20request%20the%20free%20product%20research%20in%20China." target="_blank" rel="noopener">Get my free research</a>
       </div>
@@ -441,13 +443,17 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     <div class="wrap">
       <div class="head">
         <span class="label">How it works</span>
-        <h2>From product research to the port, in four steps.</h2>
-        <p class="lede">Tell us what you buy, the quantity and what you pay today. Our agent in China does the rest.</p>
+        <h2>From product research to your door, in four steps.</h2>
+        <p class="lede">Tell us what you buy, the quantity, what you pay today and what you want to pay. Our agent in China does the rest.</p>
       </div>
-      <ol class="steps"><li class="step"><span class="tag"></span><h3>Free research</h3><p>You tell us what you buy, in what quantity and what you pay today. That is the price we need to beat.</p></li><li class="step"><span class="tag"></span><h3>Sourcing in China</h3><p>Our agent in China searches for the same product among certified suppliers and compares it with your price.</p></li><li class="step"><span class="tag"></span><h3>A proposal, if it beats your price</h3><p>If we find a lower price, you get a proposal with the fronts your operation needs.</p></li><li class="step"><span class="tag"></span><h3>Purchase, shipping and port</h3><p>You approve, our agent closes the purchase and exports, and the cargo arrives at the port in Brazil.</p></li></ol>
+      <ol class="steps"><li class="step"><span class="tag"></span><h3>Free research</h3><p>You send us the product, the quantity, the destination port, the Incoterm, your requirements, the lead time, your current price and your target price.</p></li><li class="step"><span class="tag"></span><h3>A quote within 2 business days</h3><p>Our agent in China searches for the same product among certified suppliers and sends the quote within 2 business days.</p></li><li class="step"><span class="tag"></span><h3>A proposal, if it beats your price</h3><p>If we find a lower price, you get a proposal with the fronts your operation needs.</p></li><li class="step"><span class="tag"></span><h3>Purchase, shipping and delivery to your door</h3><p>You approve and issue the purchase order, usually with a 30% deposit. We follow production, the balance is paid against the BL and the cargo is delivered to your door. Logistics can be with BEL or with the operator you prefer.</p></li></ol>
       <div class="rule">
         <span class="label">The rule</span>
         <p>There is only a proposal if the price is lower than what you pay today.<span>If we cannot beat your price, we tell you and offer nothing. Asking for the research carries no risk.</span></p>
+      </div>
+      <div class="excl" style="margin-top:32px">
+        <span class="label">What we do not bring</span>
+        <ul><li>Products that require an Anvisa technical standard</li><li>High-risk chemicals</li><li>Fuels</li><li>Fertilizers</li><li class="ok">Apart from these, we help bring in anything.</li></ul>
       </div>
     </div>
   </section>
@@ -458,22 +464,26 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     <div class="wrap">
       <div class="head">
         <span class="label">BEL's 7 fronts</span>
-        <h2>Everything your import needs, from China to the port in Brazil.</h2>
-        <p class="lede">The diagram shows where each front works along your cargo's route. The proposal includes only the fronts your operation needs.</p>
+        <h2>Everything your import needs, from China to your door.</h2>
+        <p class="lede">The diagram shows at which stage of the import each front works. The proposal includes only the fronts your operation needs.</p>
       </div>
-      <ol class="route" aria-hidden="true"><li>Origin<b>In China</b></li><li>Departure<b>Shipping</b></li><li>Route<b>In transit</b></li><li>Destination<b>Port in Brazil</b></li></ol>
-      <div class="map">
-        <article class="fr f1 base"><div class="top"><span class="n">01</span><span class="where">In China</span></div><h3>Sourcing and cost reduction</h3><ul><li>Supplier research by our agent in China</li><li>Comparison with the price you pay today</li><li>A proposal only if the price is lower</li><li>Certified suppliers</li><li>Customization with your brand</li><li>Purchase and export by our agent</li></ul></article>
-<article class="fr f2"><div class="top"><span class="n">02</span><span class="where">At shipping</span></div><h3>Full or shared container</h3><ul><li>Full container (FCL), for large and recurring volume</li><li>Shared container (LCL), when the volume does not fill a container</li></ul></article>
-<article class="fr f3"><div class="top"><span class="n">03</span><span class="where">China to port</span></div><h3>Logistics operation</h3><ul><li>Pickup of the goods at the supplier</li><li>International freight</li><li>Customs clearance in Brazil</li><li>Scope up to arrival at the port</li></ul></article>
-<article class="fr f4"><div class="top"><span class="n">04</span><span class="where">On the route</span></div><h3>Cargo insurance</h3><ul><li>Cargo insurance during transport</li><li>Available even if you import on your own</li></ul></article>
-<article class="fr f5 band"><div class="top"><span class="n">05</span><span class="where">Whole operation</span></div><h3>Legal and documentation support</h3><ul><li>Partnership with a law firm</li><li>Import documentation</li><li>Follow-up of the import process</li><li>Guidance on your product's requirements</li></ul></article>
-<article class="fr f6 band"><div class="top"><span class="n">06</span><span class="where">Whole operation</span></div><h3>Direct import or via a trading company</h3><ul><li>Direct, if you already hold an import license</li><li>Through a partner trading company, if you have no license or prefer not to import in your own name</li></ul></article>
-<article class="fr f7 band"><div class="top"><span class="n">07</span><span class="where">Whole operation</span></div><h3>Financing</h3><ul><li>Help finding the right financing for the operation</li><li>Partners with contacts at banking agents</li></ul></article>
+      <div class="tl">
+        <div class="tl-head" aria-hidden="true"><span class="label">Where it works</span><ol class="route"><li>01<b>Product search</b></li><li>02<b>Negotiation and purchase</b></li><li>03<b>Supplier payment</b></li><li>04<b>Shipping</b></li><li>05<b>Transit and clearance</b></li><li>06<b>Delivery to your door</b></li></ol></div>
+        <article class="fr row base" style="--a:0;--b:3"><div class="fr-id"><span class="n">01</span><div><h3>Sourcing in China</h3><p class="who">BEL's agent in China</p></div></div><div class="fr-body"><div class="bar" aria-hidden="true"><i></i></div><p class="where"><span class="sr">Where it works: </span>Product search → Shipping</p><ul><li>Research among certified suppliers</li><li>A quote within 2 business days, compared with the price you pay today</li><li>A proposal only if the price is lower</li><li>Negotiation, purchase and export by our agent</li><li>Full (FCL) or shared (LCL) container, depending on volume</li><li>Direct import or through a partner trading company, if you have no import license or prefer not to import in your own name</li><li>Customization with your brand</li></ul></div></article>
+<article class="fr row " style="--a:3;--b:5"><div class="fr-id"><span class="n">02</span><div><h3>Logistics operation</h3><p class="who"><a href="https://duagrobeyond.com.br" target="_blank" rel="noopener">DUAGRO Beyond Logistics &amp; Consulting</a></p></div></div><div class="fr-body"><div class="bar" aria-hidden="true"><i></i></div><p class="where"><span class="sr">Where it works: </span>Shipping → Delivery to your door</p><ul><li>Door to door: pickup at the supplier in China</li><li>Cargo consolidation at origin</li><li>Pre-shipment inspection</li><li>International sea (FCL or LCL), air or road freight</li><li>Document coordination, customs clearance and delivery to the address you choose</li><li>You can hire it through BEL or use the operator you prefer</li></ul></div></article>
+<article class="fr row " style="--a:3;--b:4"><div class="fr-id"><span class="n">03</span><div><h3>Legal support</h3><p class="who"><a href="https://kojoroski.com.br" target="_blank" rel="noopener">Kojoroski Advogados</a></p></div></div><div class="fr-body"><div class="bar" aria-hidden="true"><i></i></div><p class="where"><span class="sr">Where it works: </span>Shipping → Transit and clearance</p><ul><li>Cargo nationalization and import documentation</li><li>Risk prevention</li><li>Corporate advisory and compliance</li><li>Dispute resolution, such as cargo held in the red customs channel</li></ul></div></article>
+<article class="fr row " style="--a:3;--b:4"><div class="fr-id"><span class="n">04</span><div><h3>Cargo insurance</h3><p class="who"><a href="https://zaniniseguros.com.br" target="_blank" rel="noopener">Zanini Seguros</a></p></div></div><div class="fr-body"><div class="bar" aria-hidden="true"><i></i></div><p class="where"><span class="sr">Where it works: </span>Shipping → Transit and clearance</p><ul><li>For independent cargo, when your logistics operator does not include insurance</li><li>International sea, air or road transport, according to the Incoterm</li><li>Tailored policy, with a limit of up to US$ 2 million per shipment</li><li>24-hour service and claims management</li></ul></div></article>
+<article class="fr row " style="--a:1;--b:4"><div class="fr-id"><span class="n">05</span><div><h3>Financing</h3><p class="who">Partner banking agent</p></div></div><div class="fr-body"><div class="bar" aria-hidden="true"><i></i></div><p class="where"><span class="sr">Where it works: </span>Negotiation and purchase → Transit and clearance</p><ul><li>Traditional credit lines from Brazilian banks</li><li>Review of last year's balance sheet and the current year's trial balance</li><li>Financing options for your operation</li></ul></div></article>
+<article class="fr row " style="--a:1;--b:2"><div class="fr-id"><span class="n">06</span><div><h3>Sinosure and payment terms</h3><p class="who"><a href="https://axton.com.br" target="_blank" rel="noopener">Axton</a></p></div></div><div class="fr-body"><div class="bar" aria-hidden="true"><i></i></div><p class="where"><span class="sr">Where it works: </span>Negotiation and purchase → Supplier payment</p><ul><li>Up to 90 or 120 days after shipment to pay the supplier</li><li>A revolving limit that can grow with a good track record</li><li>Minimum limit of US$ 100 thousand</li><li>For companies with at least 1 full fiscal year, revenue above US$ 1 million last year, profitable and with no debts to suppliers</li><li>Conditions provided by Axton and subject to credit review</li></ul></div></article>
+<article class="fr row " style="--a:2;--b:2"><div class="fr-id"><span class="n">07</span><div><h3>Foreign exchange desk</h3><p class="who"><a href="https://remessaonline.com.br" target="_blank" rel="noopener">Remessa Online</a></p></div></div><div class="fr-body"><div class="bar" aria-hidden="true"><i></i></div><p class="where"><span class="sr">Where it works: </span>Supplier payment</p><ul><li>You pay in reais, by Pix or bank transfer</li><li>The supplier receives US dollars or yuan</li><li>Payment sent directly to the supplier in China</li><li>Timelines and fees vary by operation and are provided by Remessa Online before closing</li></ul></div></article>
 
-        <p class="across label">Across the whole operation</p>
       </div>
       <p class="small map-note">It is not a fixed package: the proposal includes only the fronts that fit your volume, your product and your import license.</p>
+      <div class="partners">
+        <span class="label">Partners</span>
+        <ul><li><a href="https://duagrobeyond.com.br" target="_blank" rel="noopener">DUAGRO Beyond Logistics &amp; Consulting</a><span>Logistics operation</span></li><li><a href="https://kojoroski.com.br" target="_blank" rel="noopener">Kojoroski Advogados</a><span>Legal support</span></li><li><a href="https://zaniniseguros.com.br" target="_blank" rel="noopener">Zanini Seguros</a><span>Cargo insurance</span></li><li><a href="https://axton.com.br" target="_blank" rel="noopener">Axton</a><span>Sinosure and payment terms</span></li><li><a href="https://remessaonline.com.br" target="_blank" rel="noopener">Remessa Online</a><span>Foreign exchange desk</span></li></ul>
+        <p class="small">BEL is your point of contact. Each partner handles the technical side of its front.</p>
+      </div>
       <div class="cta-row" style="margin-top:32px"><a class="btn" href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20request%20the%20free%20product%20research%20in%20China." target="_blank" rel="noopener">Get my free research</a></div>
     </div>
   </section>
@@ -484,32 +494,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
       <div class="head">
         <span class="label">Who it is for</span>
         <h2>For companies that already import from China or want to start.</h2>
-        <p class="lede">We help bring in almost anything. Here is what stays out and who BEL is built for.</p>
-      </div>
-      <div class="excl">
-        <span class="label">What we do not bring</span>
-        <ul><li>Products that require an Anvisa technical standard</li><li>High-risk chemicals</li><li>Fuels</li><li>Fertilizers</li><li class="ok">Apart from these, we help bring in anything.</li></ul>
+        <p class="lede">We help bring in almost anything, for companies of every size.</p>
       </div>
       <div class="fit">
         <div class="yes"><h3>Who it is for</h3><ul><li>Wholesalers and distributors of consumer goods for resale</li><li>Medical supply distributors</li><li>Electrical supply distributors</li><li>Construction material distributors</li><li>Retailers of higher-value products</li><li>Brazilian trading companies</li></ul></div>
         <div class="no"><h3>Who it is not for</h3><ul><li>Telecom</li><li>Pharmaceutical</li><li>Large-scale manufacturing</li></ul></div>
       </div>
-    </div>
-  </section>
-
-  <!-- 6. Personalização (antes, depois, ponte) -->
-  <section class="alt" id="bel-marca">
-    <div class="wrap">
-      <div class="head">
-        <span class="label">Product customization</span>
-        <h2>Put your brand on the imported product and receive it in Brazil ready to sell.</h2>
-      </div>
-      <div class="ba">
-        <div class="before"><span class="label">Before</span><p class="t">Generic product, the same as everyone else's, competing on price alone.</p></div>
-        <div class="after"><span class="label">After</span><p class="t">A product with your brand, ready to sell in Brazil.</p></div>
-      </div>
-      <p class="bridge">We handle the customization with the supplier in China. You approve it and receive the finished product.</p>
-      <div class="cta-row" style="margin-top:32px"><a class="btn" href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20request%20the%20free%20product%20research%20in%20China." target="_blank" rel="noopener">Get my free research</a></div>
     </div>
   </section>
 
@@ -621,17 +611,22 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap solid-grid">
       <div>
-        <span class="label">Free research</span>
+        <span class="label">Next steps</span>
         <h2>Request your free product research in China now.</h2>
-        <p class="lede">Tell us what you buy, the quantity and what you pay today. If we find a lower price, you get a proposal. If not, we make no offer.</p>
+        <p class="lede">Tell us what you buy, the quantity, what you pay today and what you want to pay. We will select the solutions your business needs and come back with a work proposal for you to validate, and then we decide together. If we do not find a lower price, we make no offer.</p>
         <p class="wa">WhatsApp: <a href="https://wa.me/5531995623957?text=Hello%2C%20I%20would%20like%20to%20request%20the%20free%20product%20research%20in%20China." target="_blank" rel="noopener">+55 31 99562-3957</a></p>
       </div>
       <form class="form" id="bel-lead" novalidate>
 <div class="fld"><label for="bel-f-name">Your name</label><input id="bel-f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="fld"><label for="bel-f-company">Company</label><input id="bel-f-company" name="company" type="text" autocomplete="organization" required></div>
-<div class="fld full"><label for="bel-f-buy">What do you buy?</label><input id="bel-f-buy" name="buy" type="text" placeholder="Product or category" required></div>
-<div class="fld"><label for="bel-f-qty">What quantity?</label><input id="bel-f-qty" name="qty" type="text" placeholder="Per order or per month"></div>
-<div class="fld"><label for="bel-f-price">How much do you pay?</label><input id="bel-f-price" name="price" type="text" placeholder="Price per unit"></div>
+<div class="fld full"><label for="bel-f-buy">What do you buy?</label><input id="bel-f-buy" name="buy" type="text" placeholder="Product or model (photos and NCM can go on WhatsApp)" required></div>
+<div class="fld"><label for="bel-f-qty">What quantity?</label><input id="bel-f-qty" name="qty" type="text" placeholder="Per item, per order or per month"></div>
+<div class="fld"><label for="bel-f-price">What do you pay today?</label><input id="bel-f-price" name="price" type="text" placeholder="Price per unit"></div>
+<div class="fld"><label for="bel-f-target">What do you want to pay?</label><input id="bel-f-target" name="target" type="text" placeholder="Target price per unit"></div>
+<div class="fld"><label for="bel-f-port">Destination port in Brazil</label><input id="bel-f-port" name="port" type="text" placeholder="E.g. Santos, Itajaí, Paranaguá"></div>
+<div class="fld"><label for="bel-f-incoterm">Preferred Incoterm</label><input id="bel-f-incoterm" name="incoterm" type="text" placeholder="EXW, FOB, CIF…"></div>
+<div class="fld"><label for="bel-f-deadline">Expected delivery time</label><input id="bel-f-deadline" name="deadline" type="text" placeholder="E.g. 90 days"></div>
+<div class="fld full"><label for="bel-f-req">Requirements</label><input id="bel-f-req" name="req" type="text" placeholder="Packaging, label, brand, certification"></div>
         <div class="full"><button class="btn" type="submit">Get my free research</button></div>
         <p class="form-note full" id="bel-note" role="status" aria-live="polite"></p>
       </form>
@@ -710,12 +705,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
       return;
     }
     var v = function (id) { return document.getElementById(id).value.trim(); };
-    var msg = 'Hello, I would like to request the free product research in China.\n' +
-      'Name: ' + v('bel-f-name') + '\n' +
-      'Company: ' + v('bel-f-company') + '\n' +
-      'What I buy: ' + v('bel-f-buy') + '\n' +
-      'Quantity: ' + (v('bel-f-qty') || '-') + '\n' +
-      'What I pay: ' + (v('bel-f-price') || '-');
+    var keys = ['name', 'company', 'buy', 'qty', 'price', 'target', 'port', 'incoterm', 'req', 'deadline'];
+    var labels = ["Name", "Company", "What I buy", "Quantity", "What I pay today", "Target price", "Destination port", "Incoterm", "Requirements", "Delivery time"];
+    var msg = 'Hello, I would like to request the free product research in China.';
+    keys.forEach(function (k, i) { msg += '\n' + labels[i] + ': ' + (v('bel-f-' + k) || '-'); });
     var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
     note.textContent = 'Opening WhatsApp with your message.';
     var w = window.open(url, '_blank', 'noopener');

@@ -187,47 +187,49 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   .rule p { font-family: var(--font-display); font-weight: 300; font-size: clamp(22px, 3vw, 28px); line-height: 1.3; letter-spacing: -.02em; color: var(--blue); max-width: 30em; }
   .rule p span { display: block; margin-top: 10px; font-family: var(--font-body); font-size: 15.5px; line-height: 1.6; letter-spacing: 0; color: var(--ink-soft); }
 
-  /* diagrama das 7 frentes */
-  .route { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 24px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 48px); }
+
+  /* diagrama das 7 frentes: cronograma por etapa */
+  .tl { display: grid; gap: 12px; }
+  .tl-head { display: none; }
+  .route { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .route::before { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; height: 1px; background: var(--blue); }
-  .route li { position: relative; padding-top: 24px; padding-right: 8px; font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+  .route li { position: relative; padding-top: 22px; padding-right: 8px; font-family: var(--font-mono); font-weight: 500; font-size: 10px; line-height: 1.4; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
   .route li::before { content: ""; position: absolute; left: 0; top: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--surface); border: 1px solid var(--blue); }
   .route li:first-child::before { background: var(--warm); border-color: var(--warm); }
   .route li:last-child::before { background: var(--blue); }
-  .route li b { display: block; margin-top: 4px; font-weight: 500; color: var(--ink); }
-  .map { display: grid; gap: 16px; }
-  @media (min-width: 960px) {
-    .map { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .map .f1 { grid-column: 1; grid-row: 1 / span 2; }
-    .map .f2 { grid-column: 2; grid-row: 1; }
-    .map .f3 { grid-column: 3 / span 2; grid-row: 1; }
-    .map .f4 { grid-column: 2 / span 3; grid-row: 2; }
-    .map .across { grid-column: 1 / -1; grid-row: 3; }
-    .map .f5 { grid-column: 1 / -1; grid-row: 4; }
-    .map .f6 { grid-column: 1 / -1; grid-row: 5; }
-    .map .f7 { grid-column: 1 / -1; grid-row: 6; }
-  }
-  .fr { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 24px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-  .fr .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .route li b { display: block; margin-top: 4px; font-weight: 500; color: var(--ink); letter-spacing: .06em; }
+  .fr { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 24px; display: grid; gap: 14px; min-width: 0; }
+  .fr.base { border-color: var(--blue); }
+  .fr-id { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: start; }
   .fr .n { font-family: var(--font-display); font-weight: 200; font-size: 34px; line-height: 1; letter-spacing: -.02em; color: var(--blue); font-variant-numeric: tabular-nums; }
-  .fr .where { font-family: var(--font-mono); font-weight: 500; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--warm); }
   .fr h3 { font-size: 19px; }
-  .fr ul { display: grid; gap: 6px; margin-top: 4px; }
+  .fr .who { margin-top: 4px; font-size: 14px; color: var(--ink-soft); }
+  .fr .who a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .fr .who a:hover { color: var(--blue); text-decoration-color: currentColor; }
+  .bar { position: relative; height: 8px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--line-soft) 0 calc(100% / 6 - 3px), transparent calc(100% / 6 - 3px) calc(100% / 6)); }
+  .bar i { position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 100% / 6); width: calc((var(--b) - var(--a) + 1) * 100% / 6 - 3px); border-radius: 4px; background: var(--blue); }
+  .fr.base .bar i { background: var(--warm); }
+  .fr .where { margin-top: 8px; font-family: var(--font-mono); font-weight: 500; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--warm); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .fr ul { display: grid; gap: 6px; margin-top: 12px; }
   .fr li { display: grid; grid-template-columns: 12px 1fr; gap: 8px; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
   .fr li::before { content: ""; width: 6px; height: 1px; background: var(--blue); margin-top: .8em; }
-  .fr.base { border-color: var(--blue); }
-  .across { display: none; }
-  @media (min-width: 960px) { .across { display: flex; align-items: center; gap: 16px; margin-top: 16px; } }
-  .across::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   @media (min-width: 960px) {
-    .fr.band { display: grid; grid-template-columns: 56px minmax(0, 260px) 1fr; gap: 8px 28px; align-items: start; background: var(--bg); }
-    .fr.band .top { display: contents; }
-    .fr.band .n { grid-column: 1; grid-row: 1 / span 2; }
-    .fr.band .where { display: none; }
-    .fr.band h3 { grid-column: 2; grid-row: 1; }
-    .fr.band ul { grid-column: 3; grid-row: 1 / span 2; margin-top: 0; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+    .tl-head, .fr.row { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; align-items: start; }
+    .tl-head { padding: 0 25px 8px; }
+    .tl-head .label { padding-top: 22px; }
+    .fr .where { display: none; }
+    .fr ul { grid-template-columns: 1fr 1fr; column-gap: 28px; }
   }
   .map-note { margin-top: 28px; }
+  .partners { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; gap: 16px; }
+  .partners ul { display: grid; gap: 12px; }
+  @media (min-width: 560px) { .partners ul { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+  .partners li { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; background: var(--surface); display: grid; gap: 2px; }
+  .partners li a { font-family: var(--font-display); font-weight: 500; font-size: 16px; color: var(--ink); text-decoration: none; }
+  .partners li a:hover { color: var(--blue); }
+  .partners li span { font-family: var(--font-mono); font-weight: 500; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
 
   /* produtos fora e para quem é */
   .excl { margin-top: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); padding: 28px; display: grid; gap: 20px; }
@@ -387,7 +389,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     </svg>
       <span>Brazil Entry Lab</span>
     </a>
-    <ul><li><a href="#bel-como">Como funciona</a></li><li><a href="#bel-frentes">As 7 frentes</a></li><li><a href="#bel-publico">Para quem é</a></li><li><a href="#bel-marca">Sua marca</a></li><li><a href="#bel-equipe">Equipe</a></li></ul>
+    <ul><li><a href="#bel-como">Como funciona</a></li><li><a href="#bel-frentes">As 7 frentes</a></li><li><a href="#bel-publico">Para quem é</a></li><li><a href="#bel-equipe">Equipe</a></li></ul>
     <a class="btn btn-sm" href="https://wa.me/5531995623957?text=Ol%C3%A1%2C%20quero%20solicitar%20a%20pesquisa%20gratuita%20de%20produtos%20na%20China." target="_blank" rel="noopener">Pesquisa gratuita</a>
   </div>
 </header>
@@ -398,10 +400,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="label">Seu agente de comércio internacional</span>
-        <h1>Não importa o que você compra. Encontramos o seu produto mais barato na China.</h1>
-        <p class="sub">Hub de soluções para quem faz negócios com a China. Da pesquisa do produto à chegada no porto no Brasil, a BEL cuida da sua importação em 7 frentes:</p>
-        <ul class="points"><li>Sourcing e redução de custo</li><li>Container cheio ou compartilhado</li><li>Operação logística até o porto</li><li>Seguro de carga</li><li>Apoio jurídico e documentação</li><li>Importação direta ou via trade</li><li>Financiamento</li></ul>
+        <span class="label">Brazil Entry Lab</span>
+        <h1>Seu agente de comércio internacional. Hub de serviços para quem faz negócio com a China.</h1>
+        <p class="sub">Encontramos o seu produto mais barato na China e cuidamos da importação, da busca do produto à entrega na sua porta, em 7 frentes:</p>
+        <ul class="points"><li>Sourcing na China</li><li>Operação logística</li><li>Apoio jurídico</li><li>Seguro de carga</li><li>Financiamento</li><li>Sinosure e prazo de pagamento</li><li>Mesa de câmbio</li></ul>
         <div class="cta-row">
           <a class="btn" href="https://wa.me/5531995623957?text=Ol%C3%A1%2C%20quero%20solicitar%20a%20pesquisa%20gratuita%20de%20produtos%20na%20China." target="_blank" rel="noopener">Quero minha pesquisa gratuita <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           <p class="small">Pesquisa gratuita de produtos e preços na China.</p>
@@ -422,14 +424,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
       <div class="head">
         <span class="label">O custo da importação</span>
         <h2>Importar da China é mais fácil do que você imagina.</h2>
-        <p class="lede">Você conta o que compra e quanto paga hoje. A BEL cuida do resto, da China até o porto no Brasil.</p>
+        <p class="lede">Você conta o que compra e quanto paga hoje. A BEL cuida do resto, da China até a sua porta.</p>
       </div>
       <ul class="why"><li><span class="tag">O preço</span><p>Não importa se você tem ou não um fornecedor na China: encontramos o seu produto mais barato.</p></li><li><span class="tag">O processo</span><p>Documentação, frete, seguro e financiamento, cada um resolvido de um jeito. <span class="soft">Quando ninguém coordena o caminho, o atraso e o erro aparecem no porto.</span></p></li><li><span class="tag">O risco do fornecedor</span><p>Suporte de ponta a ponta e um contato no Brasil para te ajudar do pedido ao recebimento da carga.</p></li></ul>
       <div class="closing">
         <div>
           <span class="label">O que a BEL faz</span>
-          <p class="big" style="margin-top:8px">Encontramos o fornecedor certo, com o preço certo, e cuidamos da sua importação em 7 frentes.</p>
-          <p class="small" style="margin-top:12px">Sourcing e redução de custo, container cheio ou compartilhado, operação logística, seguro de carga, apoio jurídico e documentação, importação direta ou via trade e financiamento. Se não conseguirmos bater o preço que você paga hoje, não fazemos proposta.</p>
+          <p class="big" style="margin-top:8px">Encontramos a solução certa para a sua importação: o fornecedor, o advogado, o operador logístico, a forma de importar, o financiamento ou o seguro.</p>
+          <p class="small" style="margin-top:12px">Sourcing na China, operação logística, apoio jurídico, seguro de carga, financiamento, Sinosure e prazo de pagamento e mesa de câmbio. Se não conseguirmos bater o preço que você paga hoje, não fazemos proposta.</p>
         </div>
         <a class="btn" href="https://wa.me/5531995623957?text=Ol%C3%A1%2C%20quero%20solicitar%20a%20pesquisa%20gratuita%20de%20produtos%20na%20China." target="_blank" rel="noopener">Quero minha pesquisa gratuita</a>
       </div>
@@ -441,13 +443,17 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     <div class="wrap">
       <div class="head">
         <span class="label">Como funciona</span>
-        <h2>Da pesquisa de produto ao porto, em quatro passos.</h2>
-        <p class="lede">Você diz o que compra, a quantidade e quanto paga hoje. Nosso agente na China faz o resto.</p>
+        <h2>Da pesquisa de produto à sua porta, em quatro passos.</h2>
+        <p class="lede">Você diz o que compra, a quantidade, quanto paga hoje e quanto quer pagar. Nosso agente na China faz o resto.</p>
       </div>
-      <ol class="steps"><li class="step"><span class="tag"></span><h3>Pesquisa gratuita</h3><p>Você nos conta o que compra, em que quantidade e quanto paga hoje. Esse é o preço que precisamos bater.</p></li><li class="step"><span class="tag"></span><h3>Sourcing na China</h3><p>Nosso agente na China pesquisa o mesmo produto em fornecedores certificados e compara com o seu preço.</p></li><li class="step"><span class="tag"></span><h3>Proposta, se bater o seu preço</h3><p>Se encontrarmos um preço menor, você recebe a proposta com as frentes que a sua operação precisa.</p></li><li class="step"><span class="tag"></span><h3>Compra, embarque e porto</h3><p>Você aprova, nosso agente fecha a compra e exporta, e a carga chega ao porto no Brasil.</p></li></ol>
+      <ol class="steps"><li class="step"><span class="tag"></span><h3>Pesquisa gratuita</h3><p>Você nos envia o produto, a quantidade, o porto de destino, o Incoterm, os requisitos, o prazo, o preço atual e o preço desejado.</p></li><li class="step"><span class="tag"></span><h3>Cotação em até 2 dias úteis</h3><p>Nosso agente na China pesquisa o mesmo produto em fornecedores certificados e devolve a cotação em até 2 dias úteis.</p></li><li class="step"><span class="tag"></span><h3>Proposta, se bater o seu preço</h3><p>Se encontrarmos um preço menor, você recebe a proposta com as frentes que a sua operação precisa.</p></li><li class="step"><span class="tag"></span><h3>Compra, embarque e entrega na sua porta</h3><p>Você aprova e emite a ordem de compra, com entrada de normalmente 30%. Acompanhamos a produção, o saldo é pago contra o BL e a carga é entregue na sua porta. A logística pode ser com a BEL ou com o operador da sua preferência.</p></li></ol>
       <div class="rule">
         <span class="label">A regra</span>
         <p>Só existe proposta se o preço for menor do que você paga hoje.<span>Se não conseguirmos bater o seu preço, avisamos e não oferecemos nada. Você não corre risco ao pedir a pesquisa.</span></p>
+      </div>
+      <div class="excl" style="margin-top:32px">
+        <span class="label">O que não trazemos</span>
+        <ul><li>Produtos que exigem norma técnica da Anvisa</li><li>Produtos químicos de alto risco</li><li>Combustíveis</li><li>Fertilizantes</li><li class="ok">De resto, ajudamos a trazer de tudo.</li></ul>
       </div>
     </div>
   </section>
@@ -458,22 +464,26 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     <div class="wrap">
       <div class="head">
         <span class="label">As 7 frentes da BEL</span>
-        <h2>Tudo o que a sua importação precisa, da China ao porto no Brasil.</h2>
-        <p class="lede">O diagrama mostra onde cada frente atua no caminho da sua carga. A proposta inclui só as frentes que a sua operação precisa.</p>
+        <h2>Tudo o que a sua importação precisa, da China até a sua porta.</h2>
+        <p class="lede">O diagrama mostra em que etapa da importação cada frente atua. A proposta inclui só as frentes que a sua operação precisa.</p>
       </div>
-      <ol class="route" aria-hidden="true"><li>Origem<b>Na China</b></li><li>Saída<b>Embarque</b></li><li>Caminho<b>Em trânsito</b></li><li>Destino<b>Porto no Brasil</b></li></ol>
-      <div class="map">
-        <article class="fr f1 base"><div class="top"><span class="n">01</span><span class="where">Na China</span></div><h3>Sourcing e redução de custo</h3><ul><li>Pesquisa de fornecedores pelo nosso agente na China</li><li>Comparação com o preço que você paga hoje</li><li>Proposta só se o preço for menor</li><li>Fornecedores certificados</li><li>Personalização com a sua marca</li><li>Compra e exportação pelo nosso agente</li></ul></article>
-<article class="fr f2"><div class="top"><span class="n">02</span><span class="where">No embarque</span></div><h3>Container cheio ou compartilhado</h3><ul><li>Container cheio (FCL), para volume grande e recorrente</li><li>Container compartilhado (LCL), quando o volume não enche um container</li></ul></article>
-<article class="fr f3"><div class="top"><span class="n">03</span><span class="where">Da China ao porto</span></div><h3>Operação logística</h3><ul><li>Coleta da mercadoria no fornecedor</li><li>Transporte internacional</li><li>Desembaraço aduaneiro no Brasil</li><li>Escopo até a chegada no porto</li></ul></article>
-<article class="fr f4"><div class="top"><span class="n">04</span><span class="where">No trajeto</span></div><h3>Seguro de carga</h3><ul><li>Seguro da carga durante o transporte</li><li>Disponível mesmo para quem importa por conta própria</li></ul></article>
-<article class="fr f5 band"><div class="top"><span class="n">05</span><span class="where">Toda a operação</span></div><h3>Apoio jurídico e documentação</h3><ul><li>Parceria com escritório de advocacia</li><li>Documentação da importação</li><li>Acompanhamento do processo de importação</li><li>Orientação sobre as exigências do seu produto</li></ul></article>
-<article class="fr f6 band"><div class="top"><span class="n">06</span><span class="where">Toda a operação</span></div><h3>Importação direta ou via trade</h3><ul><li>Direta, para quem já tem habilitação para importar</li><li>Via trade parceira, para quem não tem habilitação ou prefere não importar em nome próprio</li></ul></article>
-<article class="fr f7 band"><div class="top"><span class="n">07</span><span class="where">Toda a operação</span></div><h3>Financiamento</h3><ul><li>Ajuda para encontrar o financiamento adequado à operação</li><li>Parceiros com contato em agentes bancários</li></ul></article>
+      <div class="tl">
+        <div class="tl-head" aria-hidden="true"><span class="label">Onde atua</span><ol class="route"><li>01<b>Busca do produto</b></li><li>02<b>Negociação e compra</b></li><li>03<b>Pagamento ao fornecedor</b></li><li>04<b>Embarque</b></li><li>05<b>Trânsito e desembaraço</b></li><li>06<b>Entrega na sua porta</b></li></ol></div>
+        <article class="fr row base" style="--a:0;--b:3"><div class="fr-id"><span class="n">01</span><div><h3>Sourcing na China</h3><p class="who">Agente da BEL na China</p></div></div><div class="fr-body"><div class="bar" aria-hidden="true"><i></i></div><p class="where"><span class="sr">Onde atua: </span>Busca do produto → Embarque</p><ul><li>Pesquisa em fornecedores certificados</li><li>Cotação em até 2 dias úteis, comparada com o preço que você paga hoje</li><li>Proposta só se o preço for menor</li><li>Negociação, compra e exportação pelo nosso agente</li><li>Container cheio (FCL) ou compartilhado (LCL), conforme o volume</li><li>Importação direta ou via trade parceira, para quem não tem habilitação ou prefere não importar em nome próprio</li><li>Personalização com a sua marca</li></ul></div></article>
+<article class="fr row " style="--a:3;--b:5"><div class="fr-id"><span class="n">02</span><div><h3>Operação logística</h3><p class="who"><a href="https://duagrobeyond.com.br" target="_blank" rel="noopener">DUAGRO Beyond Logistics &amp; Consulting</a></p></div></div><div class="fr-body"><div class="bar" aria-hidden="true"><i></i></div><p class="where"><span class="sr">Onde atua: </span>Embarque → Entrega na sua porta</p><ul><li>Porta a porta: retirada no fornecedor na China</li><li>Consolidação de cargas na origem</li><li>Inspeção pré-embarque</li><li>Frete internacional marítimo (FCL ou LCL), aéreo ou rodoviário</li><li>Coordenação documental, desembaraço e entrega no endereço indicado</li><li>Você pode contratar com a BEL ou com o operador da sua preferência</li></ul></div></article>
+<article class="fr row " style="--a:3;--b:4"><div class="fr-id"><span class="n">03</span><div><h3>Apoio jurídico</h3><p class="who"><a href="https://kojoroski.com.br" target="_blank" rel="noopener">Kojoroski Advogados</a></p></div></div><div class="fr-body"><div class="bar" aria-hidden="true"><i></i></div><p class="where"><span class="sr">Onde atua: </span>Embarque → Trânsito e desembaraço</p><ul><li>Nacionalização da carga e documentação da importação</li><li>Prevenção de riscos</li><li>Assessoria empresarial e compliance</li><li>Resolução de conflitos, como carga retida em canal vermelho</li></ul></div></article>
+<article class="fr row " style="--a:3;--b:4"><div class="fr-id"><span class="n">04</span><div><h3>Seguro de carga</h3><p class="who"><a href="https://zaniniseguros.com.br" target="_blank" rel="noopener">Zanini Seguros</a></p></div></div><div class="fr-body"><div class="bar" aria-hidden="true"><i></i></div><p class="where"><span class="sr">Onde atua: </span>Embarque → Trânsito e desembaraço</p><ul><li>Para cargas independentes, quando o seu operador logístico não inclui o seguro</li><li>Transporte internacional marítimo, aéreo ou rodoviário, conforme o Incoterm</li><li>Apólice sob medida, com limite de até US$ 2 milhões por viagem</li><li>Central 24h e gestão de sinistros</li></ul></div></article>
+<article class="fr row " style="--a:1;--b:4"><div class="fr-id"><span class="n">05</span><div><h3>Financiamento</h3><p class="who">Agente bancário parceiro</p></div></div><div class="fr-body"><div class="bar" aria-hidden="true"><i></i></div><p class="where"><span class="sr">Onde atua: </span>Negociação e compra → Trânsito e desembaraço</p><ul><li>Linhas tradicionais de bancos nacionais</li><li>Análise do balanço patrimonial do último ano e do balancete do ano atual</li><li>Opções de financiamento para a sua operação</li></ul></div></article>
+<article class="fr row " style="--a:1;--b:2"><div class="fr-id"><span class="n">06</span><div><h3>Sinosure e prazo de pagamento</h3><p class="who"><a href="https://axton.com.br" target="_blank" rel="noopener">Axton</a></p></div></div><div class="fr-body"><div class="bar" aria-hidden="true"><i></i></div><p class="where"><span class="sr">Onde atua: </span>Negociação e compra → Pagamento ao fornecedor</p><ul><li>Prazo de até 90 ou 120 dias após o embarque para pagar o fornecedor</li><li>Limite rotativo, que pode crescer com bom histórico</li><li>Limite mínimo de US$ 100 mil</li><li>Para empresas com ao menos 1 ano fiscal completo, faturamento acima de US$ 1 milhão no último ano, lucrativas e sem dívidas com fornecedores</li><li>Condições informadas pela Axton e sujeitas a análise de crédito</li></ul></div></article>
+<article class="fr row " style="--a:2;--b:2"><div class="fr-id"><span class="n">07</span><div><h3>Mesa de câmbio</h3><p class="who"><a href="https://remessaonline.com.br" target="_blank" rel="noopener">Remessa Online</a></p></div></div><div class="fr-body"><div class="bar" aria-hidden="true"><i></i></div><p class="where"><span class="sr">Onde atua: </span>Pagamento ao fornecedor</p><ul><li>Você paga em real, por Pix ou TED</li><li>O fornecedor recebe em dólar ou yuan</li><li>Remessa direta ao fornecedor na China</li><li>Prazos e taxas variam conforme a operação e são informados pela Remessa Online antes do fechamento</li></ul></div></article>
 
-        <p class="across label">Em toda a operação</p>
       </div>
       <p class="small map-note">Não é um pacote fixo: na proposta entram só as frentes que fazem sentido para o seu volume, o seu produto e a sua habilitação.</p>
+      <div class="partners">
+        <span class="label">Parceiros</span>
+        <ul><li><a href="https://duagrobeyond.com.br" target="_blank" rel="noopener">DUAGRO Beyond Logistics &amp; Consulting</a><span>Operação logística</span></li><li><a href="https://kojoroski.com.br" target="_blank" rel="noopener">Kojoroski Advogados</a><span>Apoio jurídico</span></li><li><a href="https://zaniniseguros.com.br" target="_blank" rel="noopener">Zanini Seguros</a><span>Seguro de carga</span></li><li><a href="https://axton.com.br" target="_blank" rel="noopener">Axton</a><span>Sinosure e prazo de pagamento</span></li><li><a href="https://remessaonline.com.br" target="_blank" rel="noopener">Remessa Online</a><span>Mesa de câmbio</span></li></ul>
+        <p class="small">A BEL é o seu ponto de contato. Cada parceiro executa a parte técnica da sua frente.</p>
+      </div>
       <div class="cta-row" style="margin-top:32px"><a class="btn" href="https://wa.me/5531995623957?text=Ol%C3%A1%2C%20quero%20solicitar%20a%20pesquisa%20gratuita%20de%20produtos%20na%20China." target="_blank" rel="noopener">Quero minha pesquisa gratuita</a></div>
     </div>
   </section>
@@ -484,32 +494,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
       <div class="head">
         <span class="label">Para quem é</span>
         <h2>Para empresas que já importam da China ou querem começar.</h2>
-        <p class="lede">Ajudamos a trazer quase tudo. Veja o que fica de fora e para quem a BEL foi feita.</p>
-      </div>
-      <div class="excl">
-        <span class="label">O que não trazemos</span>
-        <ul><li>Produtos que exigem norma técnica da Anvisa</li><li>Produtos químicos de alto risco</li><li>Combustíveis</li><li>Fertilizantes</li><li class="ok">De resto, ajudamos a trazer de tudo.</li></ul>
+        <p class="lede">Ajudamos a trazer quase tudo, para empresas de todos os portes.</p>
       </div>
       <div class="fit">
         <div class="yes"><h3>Para quem é</h3><ul><li>Atacadistas e distribuidores de bens de consumo para revenda</li><li>Distribuidoras de material médico</li><li>Distribuidoras de material elétrico</li><li>Distribuidoras de material de construção civil</li><li>Varejistas de produtos de maior valor agregado</li><li>Tradings brasileiras</li></ul></div>
         <div class="no"><h3>Para quem não é</h3><ul><li>Telecom</li><li>Farmacêutico</li><li>Indústria de transformação de grande porte</li></ul></div>
       </div>
-    </div>
-  </section>
-
-  <!-- 6. Personalização (antes, depois, ponte) -->
-  <section class="alt" id="bel-marca">
-    <div class="wrap">
-      <div class="head">
-        <span class="label">Personalização de produtos</span>
-        <h2>Coloque a sua marca no produto importado e receba no Brasil pronto para vender.</h2>
-      </div>
-      <div class="ba">
-        <div class="before"><span class="label">Antes</span><p class="t">Produto genérico, igual ao de todo mundo, competindo só por preço.</p></div>
-        <div class="after"><span class="label">Depois</span><p class="t">Produto com a sua marca, pronto para vender no Brasil.</p></div>
-      </div>
-      <p class="bridge">Fazemos a personalização com o fornecedor na China. Você aprova e recebe o produto pronto.</p>
-      <div class="cta-row" style="margin-top:32px"><a class="btn" href="https://wa.me/5531995623957?text=Ol%C3%A1%2C%20quero%20solicitar%20a%20pesquisa%20gratuita%20de%20produtos%20na%20China." target="_blank" rel="noopener">Quero minha pesquisa gratuita</a></div>
     </div>
   </section>
 
@@ -621,17 +611,22 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap solid-grid">
       <div>
-        <span class="label">Pesquisa gratuita</span>
+        <span class="label">Próximos passos</span>
         <h2>Solicite agora a sua pesquisa gratuita de produtos na China.</h2>
-        <p class="lede">Conte o que você compra, a quantidade e quanto paga hoje. Se encontrarmos um preço menor, você recebe a proposta. Se não, não fazemos oferta.</p>
+        <p class="lede">Conte o que você compra, a quantidade, quanto paga hoje e quanto quer pagar. Vamos selecionar as soluções que o seu negócio precisa e voltar com uma proposta de trabalho para você validar, e então decidimos juntos. Se não encontrarmos um preço menor, não fazemos oferta.</p>
         <p class="wa">WhatsApp: <a href="https://wa.me/5531995623957?text=Ol%C3%A1%2C%20quero%20solicitar%20a%20pesquisa%20gratuita%20de%20produtos%20na%20China." target="_blank" rel="noopener">+55 31 99562-3957</a></p>
       </div>
       <form class="form" id="bel-lead" novalidate>
 <div class="fld"><label for="bel-f-name">Seu nome</label><input id="bel-f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="fld"><label for="bel-f-company">Empresa</label><input id="bel-f-company" name="company" type="text" autocomplete="organization" required></div>
-<div class="fld full"><label for="bel-f-buy">O que você compra?</label><input id="bel-f-buy" name="buy" type="text" placeholder="Produto ou categoria" required></div>
-<div class="fld"><label for="bel-f-qty">Qual a quantidade?</label><input id="bel-f-qty" name="qty" type="text" placeholder="Por pedido ou por mês"></div>
-<div class="fld"><label for="bel-f-price">Quanto você paga?</label><input id="bel-f-price" name="price" type="text" placeholder="Preço por unidade"></div>
+<div class="fld full"><label for="bel-f-buy">O que você compra?</label><input id="bel-f-buy" name="buy" type="text" placeholder="Produto ou modelo (fotos e NCM podem ir pelo WhatsApp)" required></div>
+<div class="fld"><label for="bel-f-qty">Qual a quantidade?</label><input id="bel-f-qty" name="qty" type="text" placeholder="Por item, por pedido ou por mês"></div>
+<div class="fld"><label for="bel-f-price">Quanto você paga hoje?</label><input id="bel-f-price" name="price" type="text" placeholder="Preço por unidade"></div>
+<div class="fld"><label for="bel-f-target">Quanto quer pagar?</label><input id="bel-f-target" name="target" type="text" placeholder="Preço desejado por unidade"></div>
+<div class="fld"><label for="bel-f-port">Porto de destino no Brasil</label><input id="bel-f-port" name="port" type="text" placeholder="Ex.: Santos, Itajaí, Paranaguá"></div>
+<div class="fld"><label for="bel-f-incoterm">Incoterm de preferência</label><input id="bel-f-incoterm" name="incoterm" type="text" placeholder="EXW, FOB, CIF…"></div>
+<div class="fld"><label for="bel-f-deadline">Prazo de entrega esperado</label><input id="bel-f-deadline" name="deadline" type="text" placeholder="Ex.: 90 dias"></div>
+<div class="fld full"><label for="bel-f-req">Requisitos</label><input id="bel-f-req" name="req" type="text" placeholder="Embalagem, etiqueta, marca, certificação"></div>
         <div class="full"><button class="btn" type="submit">Quero minha pesquisa gratuita</button></div>
         <p class="form-note full" id="bel-note" role="status" aria-live="polite"></p>
       </form>
@@ -710,12 +705,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
       return;
     }
     var v = function (id) { return document.getElementById(id).value.trim(); };
-    var msg = 'Olá, quero solicitar a pesquisa gratuita de produtos na China.\n' +
-      'Nome: ' + v('bel-f-name') + '\n' +
-      'Empresa: ' + v('bel-f-company') + '\n' +
-      'O que compro: ' + v('bel-f-buy') + '\n' +
-      'Quantidade: ' + (v('bel-f-qty') || '-') + '\n' +
-      'Quanto pago: ' + (v('bel-f-price') || '-');
+    var keys = ['name', 'company', 'buy', 'qty', 'price', 'target', 'port', 'incoterm', 'req', 'deadline'];
+    var labels = ["Nome", "Empresa", "O que compro", "Quantidade", "Quanto pago hoje", "Preço desejado", "Porto de destino", "Incoterm", "Requisitos", "Prazo de entrega"];
+    var msg = 'Olá, quero solicitar a pesquisa gratuita de produtos na China.';
+    keys.forEach(function (k, i) { msg += '\n' + labels[i] + ': ' + (v('bel-f-' + k) || '-'); });
     var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
     note.textContent = 'Abrindo o WhatsApp com a sua mensagem.';
     var w = window.open(url, '_blank', 'noopener');
